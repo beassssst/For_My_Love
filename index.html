@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Our Little Journey ❤️ | Jan 2026 – Dec 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-deep-1: #341324;
+      --bg-deep-2: #541f3a;
+      --bg-deep-3: #260d1a;
+      --rose-text: #7a3e54;
+      --rose-soft: #a66c81;
+      --rose-accent: #f48fb1;
+      --rose-deep: #d85a82;
+      --border-pastel: #f8bbd0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--rose-text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(168, 56, 102, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(138, 42, 82, 0.35) 0%, transparent 52%),
+        linear-gradient(155deg, var(--bg-deep-1) 0%, var(--bg-deep-2) 50%, var(--bg-deep-3) 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Full-area responsive container for both PC & Mobile */
+    .scrapbook-shell {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 3vw, 40px) clamp(14px, 3.5vw, 56px) 44px;
+    }
+
+    /* Soft floating hearts in background */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-8deg) scale(0.85);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.55;
+      }
+      85% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-108vh) rotate(14deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Typography helpers */
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Interactive Horizontally Scrollable Month Ribbon */
+    .month-nav-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 198, 219, 0.32);
+      box-shadow: 0 10px 28px rgba(15, 4, 10, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .month-tabs-viewport {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    .month-tabs-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 5px 12px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .month-tabs-scroll.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .month-tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-scroll-arrow {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 198, 219, 0.45);
+      background: #fff0f6 !important;
+      color: #b83762 !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 4, 10, 0.25);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tab-scroll-arrow:hover {
+      background: #ffffff !important;
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(244, 143, 177, 0.35);
+    }
+
+    .tab-scroll-arrow:active {
+      transform: scale(0.94);
+    }
+
+    .month-pill {
+      position: relative;
+      padding: 8px 16px;
+      min-height: 38px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffe3ed;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 198, 219, 0.3);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .month-pill:hover {
+      background: #ffffff !important;
+      color: #b83762 !important;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 16px rgba(15, 4, 10, 0.28);
+    }
+
+    .month-pill:active {
+      transform: scale(0.96);
+    }
+
+    .month-pill.active {
+      background: linear-gradient(135deg, #ffffff 0%, #ffeef4 100%) !important;
+      color: #c93b6b !important;
+      border-color: #ff9ec0;
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(255, 143, 179, 0.38);
+    }
+
+    .month-pill.active::after {
+      content: '♡';
+      margin-left: 6px;
+      font-size: 0.82rem;
+      color: #e95284;
+      display: inline-block;
+      animation: heartPop 0.35s ease;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(0.3); }
+      70% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    /* Page transition */
+    .month-page {
+      display: none;
+      width: 100%;
+      animation: pageFadeIn 0.45s ease forwards;
+    }
+
+    .month-page.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive 4-card grid: 1 col on mobile phones, 2 cols on tablets, 4 full-width cols on PC */
+    .cards-grid {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: clamp(20px, 2.4vw, 32px);
+      align-items: start;
+    }
+
+    @media (min-width: 600px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      /* Center 2-card months cleanly on desktop */
+      .cards-grid.two-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* Classic White Polaroid Print Frame - Forced pure white in all light/dark themes */
+    .polaroid-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      color: #5c2b3d !important;
+      color-scheme: light !important;
+      forced-color-adjust: none !important;
+      padding: 12px 12px 36px;
+      border-radius: 16px;
+      border: 1px solid #f7dce6;
+      box-shadow:
+        0 16px 36px rgba(15, 4, 10, 0.38),
+        0 4px 12px rgba(15, 4, 10, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @media (min-width: 600px) {
+      .polaroid-card {
+        max-width: none;
+        padding: clamp(10px, 1.1vw, 15px) clamp(10px, 1.1vw, 15px) clamp(32px, 3vw, 44px);
+      }
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-5px) rotate(0deg) !important;
+      box-shadow:
+        0 22px 44px rgba(15, 4, 10, 0.46),
+        0 0 22px rgba(255, 158, 192, 0.24);
+    }
+
+    /* Gentle playful tilts (very subtle on mobile so cards never clip screen edges) */
+    .tilt-left-1 { transform: rotate(-0.4deg); }
+    .tilt-right-1 { transform: rotate(0.4deg); }
+    .tilt-left-2 { transform: rotate(-0.35deg); }
+    .tilt-right-2 { transform: rotate(0.45deg); }
+
+    @media (min-width: 1024px) {
+      .tilt-left-1 { transform: rotate(-1.3deg); }
+      .tilt-right-1 { transform: rotate(1.1deg); }
+      .tilt-left-2 { transform: rotate(-0.9deg); }
+      .tilt-right-2 { transform: rotate(1.4deg); }
+    }
+
+    /* Washi tape accent on top of Polaroids */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 72px;
+      height: 18px;
+      background: rgba(255, 192, 214, 0.9) !important;
+      border-left: 1px dashed rgba(255, 255, 255, 0.9);
+      border-right: 1px dashed rgba(255, 255, 255, 0.9);
+      border-radius: 3px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .polaroid-card:nth-child(even) .washi-tape {
+      transform: translateX(-50%) rotate(2.5deg);
+      background: rgba(255, 218, 200, 0.92) !important;
+    }
+
+    /* Adaptive Photo Frame - Locked white background */
+    .photo-frame {
+      width: 100%;
+      min-height: clamp(220px, 24vw, 320px);
+      border-radius: 8px;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      border: 1.5px dashed #f5b5cb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .photo-frame:has(img),
+    .photo-frame.has-photo {
+      min-height: 0;
+      border: none;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      display: block;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .photo-frame:has(img) .empty-slot-hint,
+    .photo-frame.has-photo .empty-slot-hint {
+      display: none;
+    }
+
+    /* Full-width Clean Love-Note Card below the photos (No lines in between) */
+    .love-note-card {
+      position: relative;
+      width: 100%;
+      background: #fffdf9 !important;
+      background-color: #fffdf9 !important;
+      color: #6f384c !important;
+      color-scheme: light !important;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 205, 222, 0.85);
+      box-shadow:
+        0 18px 40px rgba(15, 4, 10, 0.36),
+        inset 0 0 0 6px rgba(255, 236, 244, 0.65);
+      padding: clamp(20px, 3vw, 36px);
+    }
+
+    .lined-paper {
+      background: transparent;
+      line-height: 1.65;
+      min-height: 140px;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.38rem, 1.7vw, 1.75rem);
+      color: #6f384c !important;
+      padding-top: 4px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* ==================== WAX-SEALED ENVELOPE (DECEMBER 2026) ==================== */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 22px auto 20px;
+      padding: 12px 6px;
+      width: 100%;
+    }
+
+    .wax-envelope {
+      position: relative;
+      width: min(100%, 440px);
+      height: clamp(230px, 55vw, 265px);
+      background: linear-gradient(165deg, #fff6f9 0%, #ffe6ef 100%) !important;
+      border-radius: 20px;
+      border: 1.5px solid #f4a4c0;
+      box-shadow:
+        0 24px 52px rgba(12, 2, 7, 0.48),
+        0 0 32px rgba(255, 143, 179, 0.25);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      user-select: none;
+    }
+
+    .wax-envelope:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 30px 60px rgba(12, 2, 7, 0.55),
+        0 0 42px rgba(255, 143, 179, 0.38);
+    }
+
+    .wax-envelope:active {
+      transform: scale(0.98);
+    }
+
+    /* Top triangular flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(180deg, #ffd4e3 0%, #ffc1d7 100%) !important;
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      filter: drop-shadow(0 4px 6px rgba(194, 96, 132, 0.18));
+    }
+
+    .wax-envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Left, right, and bottom pocket folds */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, #ffeaf1 0%, #ffd9e6 100%) !important;
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      z-index: 2;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(235deg, #ffeaf1 0%, #ffd9e6 100%) !important;
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      z-index: 2;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #ffd1e1 0%, #ffe6ef 100%) !important;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 2;
+    }
+
+    /* Peeking stationery slip inside */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 16px;
+      height: 70%;
+      background: #fffdf9 !important;
+      border-radius: 12px;
+      border: 1px solid #f8bbd0;
+      box-shadow: 0 4px 12px rgba(194, 114, 142, 0.14);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 10px 0;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .wax-envelope:hover .envelope-letter-peek {
+      transform: translateY(-10px);
+    }
+
+    .wax-envelope.is-open .envelope-letter-peek {
+      transform: translateY(-42px);
+    }
+
+    /* Crimson/Rose Wax Seal in the center */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #e85382 0%, #c83263 65%, #a11f4b 100%) !important;
+      border: 3px solid rgba(255, 214, 228, 0.45);
+      box-shadow:
+        0 8px 20px rgba(161, 31, 75, 0.42),
+        inset 0 2px 5px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(110, 14, 46, 0.45);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffe8f0 !important;
+      font-size: 1.7rem;
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(255, 224, 235, 0.55);
+    }
+
+    .wax-envelope.is-open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 20px rgba(161, 31, 75, 0.38),
+          0 0 0 0 rgba(216, 90, 130, 0.4),
+          inset 0 2px 5px rgba(255, 255, 255, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 10px 24px rgba(161, 31, 75, 0.5),
+          0 0 0 13px rgba(216, 90, 130, 0),
+          inset 0 2px 5px rgba(255, 255, 255, 0.45);
+      }
+    }
+
+    .envelope-label-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.96) !important;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid #f8bbd0;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.2rem, 3.8vw, 1.38rem);
+      color: #b83762 !important;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(194, 96, 132, 0.14);
+    }
+
+    /* ==================== ROMANTIC LOVE LETTER MODAL ==================== */
+    .letter-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(22, 6, 14, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .letter-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #fffefb 0%, #fff7fa 100%) !important;
+      color: #6b3347 !important;
+      color-scheme: light !important;
+      border-radius: 24px;
+      border: 1.5px solid #f4a4c0;
+      box-shadow:
+        0 26px 65px rgba(12, 2, 7, 0.55),
+        inset 0 0 0 6px rgba(255, 236, 243, 0.65);
+      padding: clamp(22px, 4vw, 44px);
+      transform: translateY(24px) scale(0.94);
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .letter-modal-backdrop.open .letter-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      margin-left: 8px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid #f8bbd0;
+      background: #ffffff !important;
+      color: #c94a74 !important;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(216, 90, 130, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .letter-close-btn:hover {
+      background: #fff0f5 !important;
+      transform: scale(1.08);
+    }
+
+    .letter-body-lines {
+      background: transparent;
+      line-height: 1.65;
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.38rem, 1.8vw, 1.75rem);
+      color: #6b3347 !important;
+      clear: both;
+    }
+
+    /* Heart burst particles on seal click */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.35rem;
+      animation: burstFly 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* ==================== BLACK "I LOVE YOU FOREVER" FINALE PAGE ==================== */
+    .forever-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: #000000 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .forever-screen.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .forever-hearts-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .forever-heart-particle {
+      position: absolute;
+      bottom: -50px;
+      opacity: 0;
+      user-select: none;
+      animation: foreverHeartRise linear infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 77, 136, 0.65));
+    }
+
+    @keyframes foreverHeartRise {
+      0% {
+        transform: translateY(0) scale(0.75) rotate(-10deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-112vh) scale(1.2) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    .forever-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      transform: scale(0.9);
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .forever-screen.active .forever-content {
+      transform: scale(1);
+    }
+
+    .forever-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 9vw, 6.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ff4d88 !important;
+      text-shadow:
+        0 0 24px rgba(255, 77, 136, 0.75),
+        0 0 55px rgba(255, 42, 112, 0.45);
+      animation: foreverHeartbeat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes foreverHeartbeat {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow:
+          0 0 24px rgba(255, 77, 136, 0.75),
+          0 0 55px rgba(255, 42, 112, 0.45);
+      }
+      50% {
+        transform: scale(1.04);
+        text-shadow:
+          0 0 34px rgba(255, 107, 157, 0.95),
+          0 0 75px rgba(255, 42, 112, 0.65);
+      }
+    }
+
+    .forever-back-btn {
+      margin-top: 34px;
+      padding: 12px 24px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 143, 179, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffb8d0 !important;
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .forever-back-btn:hover {
+      background: rgba(255, 77, 136, 0.2);
+      border-color: #ff7aa8;
+      color: #ffffff !important;
+    }
+
+    /* Sweet Bottom Navigation Buttons (Responsive for Mobile & PC) */
+    .bottom-nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 18px;
+      width: 100%;
+    }
+
+    .bottom-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      min-height: 48px;
+      min-width: 155px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #c93b6b !important;
+      background: #fff5f9 !important;
+      border: 1.5px solid #ff9ec0;
+      box-shadow: 0 8px 22px rgba(15, 4, 10, 0.28);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    @media (max-width: 480px) {
+      .bottom-nav-btn {
+        flex: 1 1 130px;
+        padding: 12px 14px;
+        font-size: 0.88rem;
+        min-width: 0;
+      }
+    }
+
+    .bottom-nav-btn:hover:not(:disabled) {
+      background: #ffffff !important;
+      border-color: #ff8fb3;
+      color: #a82854 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 4, 10, 0.36);
+    }
+
+    .bottom-nav-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .bottom-nav-btn.primary {
+      background: linear-gradient(135deg, #ff8fb3 0%, #e95284 100%) !important;
+      color: #ffffff !important;
+      border-color: transparent;
+    }
+
+    .bottom-nav-btn.primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ff7ea8 0%, #dc4175 100%) !important;
+      color: #ffffff !important;
+    }
+
+    .bottom-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-300 selection:text-pink-950">
+
+  <!-- Soft Floating Hearts Background -->
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Responsive Wrapper -->
+  <div class="scrapbook-shell relative z-10">
+
+    <div>
+      <!-- Sweet Romantic Header -->
+      <header class="text-center mb-5 sm:mb-7 px-1">
+        <div class="inline-flex items-center gap-2 text-pink-300 text-sm tracking-widest mb-1">
+          <span>♡</span>
+          <span class="uppercase text-[11px] font-semibold tracking-[0.22em] text-pink-200">our little scrapbook</span>
+          <span>♡</span>
+        </div>
+        <h1 class="font-script text-[2.35rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#ffd6e5] drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
+          Me &amp; You, Month by Month ❤️
+        </h1>
+        <p class="mt-2 text-sm sm:text-base lg:text-lg text-[#f7c8d9] max-w-xl mx-auto">
+          Every month holds a piece of our story <br />January 2026 - December 2026 ✨
+        </p>
+      </header>
+
+      <!-- Horizontally Scrollable & Interactive Month Bookmark Bar -->
+      <nav aria-label="Months navigation" class="mb-6 sm:mb-8">
+        <div class="month-nav-container">
+          <button type="button" id="scrollTabsLeft" class="tab-scroll-arrow" aria-label="Scroll months left">
+            ‹
+          </button>
+
+          <div class="month-tabs-viewport">
+            <div id="monthTabs" class="month-tabs-scroll">
+              <button type="button" class="month-pill active" data-target="jan-2026">January</button>
+              <button type="button" class="month-pill" data-target="feb-2026">February</button>
+              <button type="button" class="month-pill" data-target="mar-2026">March</button>
+              <button type="button" class="month-pill" data-target="apr-2026">April</button>
+              <button type="button" class="month-pill" data-target="may-2026">May</button>
+              <button type="button" class="month-pill" data-target="jun-2026">June</button>
+              <button type="button" class="month-pill" data-target="jul-2026">July</button>
+              <button type="button" class="month-pill" data-target="aug-2026">August</button>
+              <button type="button" class="month-pill" data-target="sep-2026">September</button>
+              <button type="button" class="month-pill" data-target="oct-2026">October</button>
+              <button type="button" class="month-pill" data-target="nov-2026">November</button>
+              <button type="button" class="month-pill" data-target="dec-2026">December</button>
+            </div>
+          </div>
+
+          <button type="button" id="scrollTabsRight" class="tab-scroll-arrow" aria-label="Scroll months right">
+            ›
+          </button>
+        </div>
+      </nav>
+
+      <main id="pagesContainer" class="w-full">
+
+        <!-- ==================== JANUARY 2026 ==================== -->
+        <section id="jan-2026" class="month-page active" data-month-index="0">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">January ✨</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">didn't know I'd meet my person by her mistake...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JAN 1.jpg" alt="January Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">✨</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JAN 2.jpg" alt="January Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🧸</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JAN 3.jpg" alt="January Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">☕</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JAN 4.jpg" alt="January Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💖</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">January 2026 — My Favorite Accident 💌</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              Our story began in the final, fading days of December—a total accident that changed everything. I was playing a random game called WePlay, completely unaware of what fate had in store. As it turned out, she had downloaded the app by mistake too, and we both ended up in the exact same lobby of "Who's the Werewolf." The moment I heard her voice for the first time, I was completely hooked. <br /><br />
+              Gathering all my courage, I sent her a private message to ask for her Instagram. I used the excuse that I’d text her the next time we played, though that was just a white lie; I only wanted a reason to talk to her without coming across as a creep. <br /><br />
+              Once the New Year rolled around, our late-night hangouts moved to BGMI. She actually downloaded the game, created a brand-new ID, and leveled up all on her own just so she could play alongside me. From the very first night we teamed up, I found myself watching the clock, eagerly waiting for 11:00 PM so I could text her, "Come on, let's play." We spent hours together in that virtual world, and somewhere between all the games and laughter, my feelings grew. <br /><br />
+              Eventually, I couldn't hold back anymore—I asked to meet her in person. At first, she was hesitant and confused, playfully asking, "Milna hi kyu hai?" (Why do we even need to meet?). Still, I kept asking—every night while we played, and even in the middle of sending reels to each other on Instagram. Finally, she gave in, and we set our first date for January 29, 2026. A few days before, I cheekily asked for her phone number under the guise of needing a way to coordinate when we met. The night before our date, hoping to break the ice, I came up with the most ridiculous excuse to video call her: I asked for her advice on whether my beard looked good or if I should shave it. It was silly, maybe even a little transparent, but it got me one more moment with her before the big day. <br /><br />
+              When January 29th finally arrived, I got to the metro station early, my heart racing with a mix of nerves and excitement. Then, I saw her coming down the escalator. Even though I knew I was staring, nervousness took over and I pretended I hadn't noticed her yet. When she spotted me and walked over, I was so struck by how gorgeous she looked that my mind went completely blank. Instinctively, I opened my arms slightly for a hug, and she froze up just as much as I did—leaving us in a hilariously awkward moment that I honestly wouldn't trade for anything. <br /><br />
+              Our original plan was to visit Cross River Mall in Shahdara, just two stations away, but we made a spontaneous detour when I found out she had never been to Akshardham, four stations in the other direction. At the metro interchange, she slipped her hand into mine for the very first time, and I could barely contain the giddy smile building up inside me. I had even brought a pack of biscuits along for her, managing to sneak them past security by claiming I had low blood sugar. Inside the temple, she walked around passionately explaining the sculptures and artwork to me. I could have easily read the plaques myself, but I didn't want to—I was far too captivated just watching her speak and soaking in every second by her side. <br /><br />
+              From Akshardham, we headed to Purana Qila and the zoo next door. I loved taking photos of her; somehow, she looked even prettier every single time I glanced her way. She took a few pictures of me too—I tried to play it cool, though I was secretly shy the entire time. Somewhere in between, we shared our very first auto-rickshaw ride together. I could tell she was getting tired, so I kept the conversation gentle while we snapped photos of the ice creams we were eating. I really wanted to ask for a taste of hers, though my shyness got the best of me. <br /><br />
+              By 5:30 PM, it was time to wrap up. I dropped her off at her station, watched her say goodbye, and headed home floating on air. I was so thrilled that I immediately told my friends everything, happily enduring all their teasing. <br /><br />
+              Looking back, those late-night gaming sessions and endless talks made the entire month unforgettable—all leading up to that one random Thursday that finally brought her into my real world.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== FEBRUARY 2026 ==================== -->
+        <section id="feb-2026" class="month-page" data-month-index="1">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">February 💌</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">the month of love...</p>
+          </div>
+
+          <div class="cards-grid two-cards mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/FEB 2.jpg" alt="February Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💘</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/FEB 3.jpg" alt="February Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍫</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">February 2026 — More Than Just a Friend 💘</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              Then came February—the month of love and Valentine's. <br /><br />
+              One night while we were gaming, she mentioned she had to go to the office the next day and wouldn't be able to play for long. Curious, I asked where her office was. When she said Gurgaon, I followed up with, "Where in Gurgaon?" She replied, "MG Road." Jackpot. Without hesitating, I offered to meet her and accompany her to Dwarka Sector 21, knowing she could get a seat there and travel home comfortably without dealing with the rush. At first, she was hesitant, wondering why I would go out of my way for her, but I insisted until she finally agreed. I couldn't contain my excitement. <br /><br />
+              I picked her up, and we spent our time at Ambience Mall, losing track of hours as we joked around, laughed endlessly, and made silly videos together in the rickshaw. In the evening, I dropped her off at the metro station, and as she walked away, she turned back to wave from afar—a simple gesture that left me blushing and giggling like a kid. <br /><br />
+              On another occasion, I ended up in Laxmi Nagar on a sudden plan. She was working from home that day, yet the moment she found out I was nearby, she came right out to meet me. We grabbed food at V3S Mall, and before I dropped her off in a rickshaw, I slipped a Spider-Man keyring into her hand. In my mind, every time she looked at it, she would think of me—and just that thought alone made me smile. <br /><br />
+              For a long time, I had been carrying feelings I hadn't spoken aloud, wanting her to know that I liked her as much more than just a friend. On February 17, 2026, right as I was getting ready for a wedding, I finally blurted it out. Because it came completely out of the blue, she was caught off guard and confused. She called me, and I laid my heart out, explaining that I just needed to be honest about where I stood. She didn't outright reject me, yet I could sense her hesitation. Terrified that I had ruined what we had and that she might pull away, I noticed the shift in her tone while I was at the wedding—her replies suddenly guarded and distant. <br /><br />
+              I reassured her that it was completely okay even if she didn't feel the same way. Still, she carried a quiet guilt, worrying that continuing to talk would give me false hope for a future she wasn't sure of. Maybe, deep down, I was waiting—because that’s what you do when you truly care. <br /><br />
+              Then, she told me she thought my feelings were just "infatuation." Honestly, I didn't even know what the word meant until I Googled it: an intense, short-lived, and unreasoning fascination for someone that fades away quickly. Reading that, all I could think was, What?! Whatever I felt for her, I knew in my heart it was anything but temporary. <br /><br />
+              Soon after, her birthday arrived. She seemed a little down because there weren't any real celebrations or cake-cutting plans waiting for her. The moment I realized it was her birthday, I knew I had to do something special. Even though I didn't have much to give, I wanted to send her a sweet treat she could enjoy later and remember me by—that's just how I am when it comes to her. I had a delivery sent straight to her, and seeing how genuinely happy it made her meant everything to me. She was only a little disappointed that she didn't get to have the Oreo cake she had been craving, so I promised her an Oreo cake treat the next time we met. <br /><br />
+              And just like that, the February chapter came to a close.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MARCH 2026 ==================== -->
+        <section id="mar-2026" class="month-page" data-month-index="2">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">March 🌷</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">colors, laughter, and sunny afternoons...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAR 1.jpg" alt="March Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌷</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAR 6.jpg" alt="March Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🦋</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAR 3.jpg" alt="March Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌈</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAR 5.jpg" alt="March Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">📸</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">March 2026 — A Tiny Penguin &amp; Warm Sunshine 🌷</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              March arrived, bringing a deeper connection as I got to know her even better. <br /><br />
+              With my birthday coming up, I kept teasing her about my birthday gift. Every time she asked what I wanted, my answer stayed the same: "I just want us to meet again." Finally, she agreed, and we set our date for March 8, 2026, planning to visit the ISKCON Temple first and then head over to the Lotus Temple. <br /><br />
+              True to form, I reached the meeting spot early. When she arrived, she pulled out the sweetest surprise from the little handbag she always carried: a tiny, adorable penguin figurine with a note reading, "I may be a tiny penguin, but I believe in you. Go do your thing!" To this day, I carry it with me everywhere I go. Knowing that KitKat is my absolute favorite chocolate, she had tucked one inside for me too. <br /><br />
+              On the metro ride over to ISKCON, she was so exhausted that she slept the entire way. Once we reached the temple, it was my turn to surprise her—I had brought a delicate shell pendant necklace, and right there inside the temple, I put it around her neck myself. Just like our very first date, she walked around reading and explaining everything to me, and I loved every single second of listening to her. Outside the temple, while I still adored taking solo pictures of her, I realized I wanted to be part of the frame too—so we spent time capturing sweet selfies together. On our way to the Lotus Temple, she spotted a swing and clearly wanted to get on it, though she hesitated because a few noisy kids were hogging the area. Seeing how much she wanted to go, I led her right over, and within moments, she was swinging and laughing with the pure, carefree joy of a little child. <br /><br />
+              I still vividly remember walking through the Lotus Temple that afternoon. The sun was blazing, the glare practically blinding us, so she walked closely behind me, letting me lead the way. Instinctively, I reached my hand behind my back and gave a little wiggle—and without a word, she slipped her hand right into mine. A massive blush crept across my face, though luckily for me, she couldn't see it from behind. She was sleeping the entire time in my arms while standing coming home and I was going nuts about it. The whole month went in an instant but I was too afraid to say let's meet again. <br /><br />
+              Then came my actual birthday. Even though she had to wake up early for the office the next morning, she stayed up past 2:00 AM just to send me birthday treats—along with a video of herself blowing kisses to me. <br /><br />
+              And with my heart completely full, the March chapter came to a close.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== APRIL 2026 ==================== -->
+        <section id="apr-2026" class="month-page" data-month-index="3">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">April 🌼</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">little adventures, candid moments and realisation...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/APR 2.jpg" alt="April Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌼</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/APR 3.jpg" alt="April Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍦</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/APR 4.jpg" alt="April Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🫧</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/APR 1.jpg" alt="April Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💕</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">April 2026 — Calling It an Official Date 🌼</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              April arrived, and with it came the realization that my feelings for her were growing into something much deeper. <br /><br />
+              At the start of the month, I was adamant about one thing: our next outing wasn't just going to be a casual hangout—it was going to be a date. At first, she was hesitant and even a little frustrated with me for insisting on the label instead of just meeting normally. It might sound complicated, though to me it was simple: we were going out together, and I wanted it to be an official date. Eventually, she gave in and agreed. <br /><br />
+              On April 5, 2026, I planned to take her to the National Rail Museum because I really wanted to experience the toy train ride with her. I arrived to pick her up, and we spent the entire day wrapped in laughter, snapping photos, and making memories. At one point, she playfully tried running and hiding from me around the museum, though I caught up to her in the end. <br /><br />
+              Yet, beneath the joy of that day, April turned out to be a heavy, turbulent month for both of us. There were moments when we both broke down in tears, overwhelmed by emotion and convinced we were having our final conversation. Still, fate had other plans—whatever was meant to happen, it refused to let us drift apart, and we stood strong together through the storm. <br /><br />
+              Even so, I found myself deeply missing our old routine—the late-night BGMI sessions filled with endless gossip and laughter. It hit me just how much I missed her presence and how badly I wanted to see her more often. Around that time, I noticed a new side of myself emerging whenever she mentioned a male colleague from her office. A sudden wave of jealousy and possessiveness would wash over me; I didn't fully understand why, only that the thought of anyone else having her attention bothered me more than I wanted to admit. <br /><br />
+              Before I had to leave for a wedding in my mother's hometown, the urge to see her one last time became overwhelming. Out of nowhere, I pleaded with her, "Priya, let's meet—please let me come see you." Naturally, she was hesitant, and she had every reason to be, so I made sure to handle everything with extra care just to reassure her. <br /><br />
+              Shortly after, I packed my bags and left for my mother's hometown—bringing the emotional, unforgettable April chapter to a close.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MAY 2026 ==================== -->
+        <section id="may-2026" class="month-page" data-month-index="4">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">May 🌻</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">golden hour smiles and endless talks...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAY 1.jpg" alt="May Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌻</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAY 2.jpg" alt="May Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">☀️</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAY 3.jpg" alt="May Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍉</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/MAY 4.jpg" alt="May Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💓</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">May 2026 — 900 Kilometers &amp; Falling in Love 🌻</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              May arrived while I was still in my mother's hometown. Even though I was surrounded by the bustle of wedding festivities, our daily phone calls became the highlight of my day—a comforting routine I cherished. Every morning on her metro ride to the office, during her lunch break, and again on her way home, she would call me. I used to pace up and down the terrace just to catch every word of her voice.<br /><br />
+              Yet, once she went to sleep, the nights grew heavy. Lying awake, staring into the dark, I realized just how deeply I missed her. Being 900 kilometers apart made the distance feel endless, and every single day I found myself telling her how much I missed her and how badly I wanted to see her again.<br /><br />
+              One day, while I was walking on the terrace talking to her, she mentioned that some guy had confessed his feelings to her. Even though she told me she shut him down immediately—telling him, "What are you even saying? I don't do all that"—listening to it still left a quiet ache in my chest. I felt a flash of anger, though I knew anger wouldn't get me anywhere; underneath it all, I was just sad. The same heaviness hit me whenever she brought up the topic of marriage. Deep inside, I had already made up my mind that she was the only woman I ever wanted to marry, and I would do anything for her. Still, I kept those words locked away, terrified that if I said them aloud, she would dismiss them as "infatuation" just like she had back in February.<br /><br />
+              Then came a moment that made everything worthwhile. One evening, after returning from an outing with her friends, she softly told me, "I realized I'm missing you." Those five words were enough to send my heart racing and make me completely lose my mind with happiness. <br /><br />
+              We promised to meet the moment I returned to Delhi, though counting down the days felt exhausting. Before heading back, I bought matching bracelets for the two of us—choosing a blue one for myself—feeling a little nervous about showing her, yet excited all the same. <br /><br />
+              Finally, I returned home, and on May 19, we met. Seeing her after so long filled me with an indescribable joy. For the very first time, I went right outside her office to pick her up. Although I had originally planned to take her to Deer Park and Hauz Khas Village, we ended up going out for food instead, enjoying every laugh and every moment together before I dropped her off at home. <br /><br />
+              Just as the May chapter was winding down, my sister arrived and asked me to travel with her, so I packed my bags once again—ending the month with a love for her that had only grown stronger with every mile between us. <br /><br />
+              Distance has a quiet way of revealing what the heart has known all along. Being 900 kilometers apart didn't weaken what I felt for her—it stripped away every doubt. Somewhere between those late-night silences and the simple magic of hearing her say she missed me, liking her transformed into something undeniable: I was completely, hopelessly in love with her. And as I set off on another journey at the end of May, I carried the certainty that no matter how far I traveled, my heart was always heading straight back to her.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== JUNE 2026 ==================== -->
+        <section id="jun-2026" class="month-page" data-month-index="5">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">June 🍓</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">halfway through the year, still falling harder...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JUN 1.jpg" alt="June Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍓</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JUN 2.jpg" alt="June Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🧁</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JUN 3.jpg" alt="June Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🎀</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JUN 4.jpg" alt="June Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌸</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">June 2026 — The Kiss I Couldn't Hold Back 🍓</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              June arrived, carrying a quiet, undeniable truth inside me: I wanted to say the words "I love you" out loud, yet every time she stood in front of me, my voice simply vanished. Something would wash over me the moment I saw her—I would be completely mesmerized by her face, those strawberry-red cheeks, and her coffee-brown eyes that felt like the warmth of winter sunlight. <br /><br />
+              She had exams in June, so we met right after she finished. Knowing how effortlessly happy she becomes whenever she's eating, I brought along treats so she could finally unwind and enjoy herself.<br /><br />
+              Days passed in a blur of endless conversations and late-night "I'm missing you, Priya" texts until June 27th arrived. I had insisted so much on seeing her that a part of me worried I was forcing it, until she gently reminded me, "If I didn't want to meet you, I wouldn't." Hearing that melted every ounce of hesitation away.<br /><br />
+              When I saw her that day, my excitement was impossible to hide. She looked breathtaking—so radiant that every instinct in me pulled me toward her. All day long, one thought kept echoing in my mind: how badly I wanted to kiss her. The temptation sat right at the edge of every glance and every smile. I tried my best to hold back, channeling all that longing into picking her up in my arms whenever the urge became too strong, and she wrapped me in the warmest, tightest hugs in return.<br /><br />
+              Then came the hardest part—walking her to the exit gate to say goodbye. We shared a hug, and as she turned to leave, I pulled her back into another embrace. In that fleeting second, all my restraint gave way. When I was hugging her again I gently kissed her left cheek, immediately holding her tight against me—half bracing myself for a slap, completely unsure of what would happen next. Instead, she simply brushed it off without a word and headed home.<br /><br />
+              Later, once she reached home, she texted me trying to play it cool, saying things like, "This isn't real, Rudra—you didn't kiss me, friends do that." All I could do was smile and tell her the truth: "I already told you, I'm not your friend—and no friend ever kisses like that."<br /><br />
+              And with my heart racing faster than ever before, the June chapter came to a close.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== JULY 2026 ==================== -->
+        <section id="jul-2026" class="month-page" data-month-index="6">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">July 🌧️</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">the month everything changed...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JULY 3.jpg" alt="July Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌧️</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JULY 4.jpg" alt="July Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">☂️</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JULY 5.jpg" alt="July Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍵</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JULY 7.jpg" alt="July Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💖</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">July 2026 — The Day You Officially Became Mine 🌧️</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              July arrived, and I was already completely head over heels for her. Even though she kept playfully denying that first kiss on her cheek, I knew exactly what my heart was doing—and I was determined to show her that I wasn't her friend, never had been, and had fallen way past that line. <br /><br />
+              We met again on July 6th. I went to her office to pick her up, and the moment I saw her push open that gate from a distance, I froze. She had worn a brand-new kurti just to meet me, and she looked so breathtaking it felt like gravity stopped working. Nestled right between her brows was a tiny black bindi—and the way it framed her warm, coffee-brown eyes made it feel like I was falling in love with her all over again. Those eyes hold a quiet universe of their own, deep and luminous like warm espresso catching the morning sun, pulling me in effortlessly every single time she looks at me. <br /><br />
+              On the ride to get food, she drifted off to sleep right against my chest, peaceful as a baby. I glanced down at her through my phone camera, fighting every single urge in my body to kiss her. I didn't even dare brush her cheek, terrified that the slightest touch might wake her or make you pull away, because above everything else, I always wanted her to feel safe with me. Even after we ate and laughed all the way back, I spent the entire ride just staring at her, holding myself back. <br /><br />
+              Then came July 11th. She was feeling a little low, and even though she always refused whenever I asked to come see her, I insisted until she finally let me be there. I spent the whole time trying to bring back her smile. When it was finally time to leave, we stood up from the bench, and I playfully kissed her cheek, pointing toward a stray cat nearby and teasing, "Look, Priya, even he saw me kiss your cheek."<br /><br />
+              Before I could even finish smiling, she stepped close, pressed a kiss right onto my cheek, grabbed my hand, and started pulling me toward the exit. I was completely stunned—shocked, blushing furiously, and overwhelmed by a rush of pure excitement all at once. As I walked behind her holding her hand, I kept sneaking glances at her face, catching her trying to hide her shy smile from me. And when we reached the gate, she pulled me into a hug and gave me two more kisses on my cheeks—honestly, nothing in the world could have topped that feeling.<br /><br />
+              As the days passed, I fell deeper for her with every conversation. We had plans to see Spider-Man—my childhood favorite superhero—on July 30th, and she had happily agreed to go with me. Yet by July 19th, missing her had become unbearable. I couldn't wait until the end of the month, so I pleaded to see her, and just like always, she gave in, spoiling me like a baby.<br /><br />
+              On my way to meet her that day, my head was spinning with thoughts of how stunning she is, how incredible her whole soul is, and what it would feel like to finally kiss her lips instead of her cheek. My mind raced with a thousand what-ifs—what if I confessed everything and she still called it infatuation? Yet the second I saw her, every single fear vanished. We walked, I kissed her cheek, and she smiled. We sat side by side on a bench, talking for hours, until I pulled her into a hug—only this time, instead of turning away, I buried my face in the crook of her neck. Breathing in her scent felt like wandering barefoot through a garden of freshly bloomed flowers just after dawn—soft, intoxicating, and a place I never wanted to leave.<br /><br />
+              While holding her, I kissed her cheek, accidentally brushing her chin instead of her lips, and squeezed her tighter. Gathering my courage, I leaned in and stole a quick kiss right on her lips before wrapping my arms around her again. When I pulled back, she looked a little flustered and asked, "What is this? You do too much." I reassured her softly and started recording a video of us. She took my phone, said in the sweetest voice, "It's not normal," and then, turning slightly away from the camera, asked the question that changed everything: "What are we?"<br /><br />
+              Right there, in the most nervously clumsy way possible, I finally asked, "Can I be your boyfriend?"<br /><br />
+              When she said yes, my heart stopped—and then I asked, "Can I kiss you?" She gave me a quiet nod.<br /><br />
+              And then we kissed. My heart was pounding out of my chest, butterflies erupting everywhere. Neither of us really knew what we were doing—we’d only ever seen it in movies—yet I will never forget the softness of her lips against mine, the sweet, innocent way her mouth parted just slightly. It was the purest moment of my life, and from that second on, we were officially ours.<br /><br />
+              By the time July 30th arrived, it wasn't just a hangout—it was our very first official movie date. I picked her up from the metro station with the whole day mapped out, bringing homemade pasta I had cooked for her with all my love, along with a ring I had picked out just to slip onto her finger. Inside the rickshaw, she kissed me three times, turning me bright tomato-red before resting your head on my chest and drifting off to sleep—only to wake up mid-nap just to kiss me again before closing her eyes. Nothing could ever be sweeter than that. Even inside the theater, I kept stealing glances away from the screen just to watch her giggling like a little kid over my favorite superhero. She even met my sister and my little niece that day, and as we wandered through stores afterward, we kept sneaking secret kisses between the aisles.<br /><br />
+              July didn't just pass by—it officially brought me you. And now, talking directly to you, Priya, I want you to know how endlessly in awe of you I am. You are the softest part of my loudest days, the warmth behind every smile I wear, and the prettiest miracle that ever wandered into my life by accident. Looking at you, I still get the same butterflies I had on that bench, and as the July chapter closes, my heart is completely yours—excited for every single page we get to write together from here on out.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== AUGUST 2026 ==================== -->
+        <section id="aug-2026" class="month-page" data-month-index="7">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">August 🦋</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">silly selfies and songs that remind me of you...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/AUG 1.jpg" alt="August Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🦋</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/AUG 2.jpg" alt="August Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🎶</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/AUG 3.jpg" alt="August Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🧸</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/AUG 4.jpg" alt="August Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💕</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">August 2026 — Counting Pennies Just to See Your Smile 🦋</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              August arrived, and now that you were officially mine, being apart from you felt almost impossible. No matter how much time we spent together, the moment we said goodbye, I was already missing you all over again. <br /><br />
+              Every single day revolved around finding the next chance to see your face. I started saving up every rupee I could—skipping small things without even thinking twice—just so I could afford the trips to come meet you. Nothing else mattered as much as watching you walk toward me, seeing that familiar smile light up your face, and knowing that for the next few hours, you were right there in my arms.<br /><br />
+              We met so many times that month, and honestly, the simplest moments became my absolute favorites. Our auto-rickshaw rides turned into our own little world—shut out from the noise of the city, sitting close enough that I could feel your warmth, talking endlessly about everything and nothing at all. In the middle of all our jokes and nonstop laughter, we would steal quiet, sweet kisses whenever we got the chance, making my heart race just like it did the very first time.<br /><br />
+              With every ride, every shared laugh, and every lingering goodbye, our bond grew deeper and stronger than I ever imagined possible. August taught me what it truly feels like to belong to someone—and as the month came to a close, I knew there was nowhere else I’d ever rather be than right beside you.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SEPTEMBER 2026 ==================== -->
+        <section id="sep-2026" class="month-page" data-month-index="8">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">September 🌙</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">late night calls and my favorite smile...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/SEP 1.jpg" alt="September Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌙</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/SEP 2.jpg" alt="September Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">⭐</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/SEP 5.jpg" alt="September Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🫶🏻</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/SEP 4.jpg" alt="September Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🌸</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">September 2026 — Roses, Mountains &amp; Coming Home to You 🌙</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              September arrived, and even though we met time and time again, it still never felt like enough. Whenever you were with me, hours slipped away like seconds, and the moment you walked out of sight, my heart was already aching to have you back in my arms. You had become my favorite habit, my safe place—the kind of beauty that never stops taking my breath away, whether you were laughing mid-sentence or simply looking at me with those warm, coffee-brown eyes. One day, I bought you a rose, watching the soft blush bloom across your cheeks, thinking to myself how not even the freshest petals could ever compete with the grace you carry so effortlessly. <br /><br />
+              There were days I couldn't resist surprising you—showing up right outside your office just to steal a few extra hours together. One of my favorite memories was heading out in the car with Ashwin behind the wheel, spending the afternoon wandering through a museum. Every time we found a quiet corner away from the crowd, I would playfully pull you aside just to steal quick, breathless kisses—feeling like two teenagers hiding a secret too sweet to share with the rest of the world.<br /><br />
+              Then came the hardest part of the month: I had to leave for a trip, and you were genuinely upset with me. You were about to switch to a new job closer to your home, neither of us knowing how often we’d get to see each other once your routine changed—and I had promised I would come meet you before that transition happened. Leaving without keeping that promise weighed heavily on me, and being miles away from you felt like carrying an ache I couldn't shake. <br /><br />
+              When you are far away from the person who holds your entire heart, distance isn't just measured in kilometers—it’s felt in every quiet pause, every cold breeze, and every moment you wish you could reach out and hold their hand. Even up in the mountains, with freezing winds biting at my skin and exhaustion pulling at my legs during the trek, nothing could slow me down. Being on call with you while climbing those steep trails gave me a strength I didn't even know I had—hearing your voice through the phone kept me warm enough to push straight to the front of the pack, leading the trek simply because you were right there in my ear, reminding me of everything waiting for me back home. <br /><br />
+              All through that trip, every little souvenir or gift I spotted made me think of you, and I couldn't wait to bring a piece of my journey back into your hands. The very moment I returned on the 29th, I rushed straight to see you and took you out for naan, desperate to make up for every single day we were apart. Watching your face light up as you opened the gifts I brought was worth every mile I traveled—even though I caught that fleeting flicker of gentle sadness in your eyes, the way you always worry about how much money I spend on you. Still, your happiness shone right through, and seeing you again the very next day felt like my heart had finally come home.<br /><br />
+              September tested us with distance and change, yet it only proved one thing beyond a shadow of a doubt: no matter how high the mountain or how many miles stand between us, every step I take will always lead me straight back to you.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== OCTOBER 2026 ==================== -->
+        <section id="oct-2026" class="month-page" data-month-index="9">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">October 🪔</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">festive lights, pretty outfits, and you...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/OCT 1.jpg" alt="October Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🪔</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/OCT 2.jpg" alt="October Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">✨</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/OCT 3.jpg" alt="October Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍁</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/OCT 4.jpg" alt="October Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💖</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">October 2026 — Kajal Eyes &amp; Festival Lights 🪔</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              October rolled in, bringing a whole new routine—and with it, a quiet ache I hadn't prepared myself for. You had just switched to your new job, and watching you navigate the rough patches of starting over broke my heart a little every single day. Sitting back on my end, feeling completely helpless while you dealt with the stress, I kept asking myself why someone as gentle and precious as you even had to go through the grind of a job at all—though deep down, I knew that’s simply how life works. <br /><br />
+              Every evening, you would tell me everything that happened—what went wrong today, what awaited you tomorrow, and how strict the environment and week-off policies were. Listening to you vent became the anchor of my day, yet I won’t lie to you: as you began meeting new people in that new world of yours, a quiet, vulnerable fear crept into my chest. I was terrified—even if only in the back of my mind—that amidst all the new faces and busy hours, you might slowly start forgetting about me. Around you, all my tough exterior melts away; I’m just a baby when it comes to you, needing your presence, your reassurance, and the certainty that I’m still your favorite place to come home to.<br /><br />
+              Despite how rigid your new schedule was, we refused to let it keep us apart—we planned, we counted down the days, and we made it happen. On October 17th, we went to our very first Dussehra mela together, and the moment I went to pick you up outside your new office, every single worry in my head went completely silent.<br /><br />
+              If only you could have seen what was going on inside my mind the second you stepped out that door. You looked breathtaking—dressed effortlessly, with dark kajal lining your eyes so deeply it felt like the whole evening had been painted around your gaze.<br /><br />
+              <em>
+                In a world full of noise, rush, and fading lights,<br />
+                One trace of kajal in your eyes steals the entire night.<br />
+                Let the crowds spin around us, let the seasons roll through—<br />
+                Every version of tomorrow only makes sense with you.
+              </em><br /><br />
+              Walking through the Dussehra mela with you felt like stepping into a dream. Surrounded by glowing festival lights, the rush of the rides, and the electric hum of the crowd, I realized this was my very first late evening spent right beside you—watching the night sky darken while your laughter lit up everything around us. Every ride felt louder, every light shone brighter, simply because your hand was in mine.<br /><br />
+              As the remaining days of October slipped by, the rhythm of your new job kept us busy, yet that single evening carried me through every quiet hour apart. October didn't give us endless free time—instead, it taught me how fiercely I crave your presence, and how a single late evening with you is worth a thousand ordinary days.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== NOVEMBER 2026 ==================== -->
+        <section id="nov-2026" class="month-page" data-month-index="10">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">November 🧣</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">chilly evenings made warmer with you...</p>
+          </div>
+
+          <div class="cards-grid mb-8 sm:mb-10">
+            <article class="polaroid-card tilt-left-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/NOV 1.jpg" alt="November Memory 1" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🧣</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-1">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/NOV 2.jpg" alt="November Memory 2" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">☕</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/NOV 3.jpg" alt="November Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🎀</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-right-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/NOV 4.jpg" alt="November Memory 4" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">💕</span>
+                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="love-note-card">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">November 2026 — Building a Future Worthy of You 🧣</h3>
+              <span class="text-rose-300 text-lg shrink-0">♡</span>
+            </div>
+            <div class="lined-paper">
+              November arrived, and on its very first day, I found the perfect excuse just to come see you for a little while. We wandered through the mall and hopped into an auto-rickshaw—our favorite little hideaway from the rush of the city—where we stole sweet, secretive kisses while the world blurred past outside. Later that month, we even went back to the very first place we ever visited together, walking through those familiar grounds just to relive where our story began, turning old memories into brand-new ones. <br /><br />
+              Yet as November stretched into its middle weeks, reality weighed heavily on me. Money was tight, and not being able to come see you whenever my heart wanted left me feeling restless and helpless. My mind refused to sit still—I spent those days searching for a job, driven by a quiet fire inside me. Watching you work so hard without getting the rest you deserved made me worry about you every single day, and right there in the quiet of those nights, I made an unbreakable promise to myself: I am going to build something real for myself, stand tall, and become the man worthy of calling you my wife. That day isn't far off—not rushed, yet closer than you think, because every step I take now is leading me straight toward marrying you. <br /><br />
+              Even when storms tested us that month, nothing could shake what we have; we stood strong together then, and we will keep standing forever. We even had another meet-up planned that had to be canceled at the last moment—and though my heart ached, I understood completely, because loving you means choosing patience and standing by you through every twist life throws our way. <br /><br />
+              More than anything, November was spent missing you in every quiet breath—wishing I could close the distance in an instant just to pull you into my chest, wrap my arms around you, kiss away your exhaustion, and remind you that you never have to carry the world alone.
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== DECEMBER 2026 ==================== -->
+        <section id="dec-2026" class="month-page" data-month-index="11">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">December ♾️</h2>
+            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">one whole year of us, and forever to go...</p>
+          </div>
+
+          <!-- Interactive Wax-Sealed Love Letter Envelope (Only element on December page) -->
+          <div class="envelope-stage">
+            <div
+              id="waxEnvelope"
+              class="wax-envelope"
+              role="button"
+              tabindex="0"
+              aria-label="Open secret love letter"
+            >
+              <div class="envelope-letter-peek">
+                <span class="font-script text-xl sm:text-2xl text-[#c94a74]">For the love of my life ❤️</span>
+                <span class="font-handwriting text-base sm:text-lg text-[#a66c81] mt-1">a little secret note just for you...</span>
+              </div>
+              <div class="envelope-pocket-left"></div>
+              <div class="envelope-pocket-right"></div>
+              <div class="envelope-pocket-bottom"></div>
+              <div class="envelope-flap"></div>
+
+              <div class="wax-seal" aria-hidden="true">♡</div>
+
+              <div class="envelope-label-tag">
+                tap the wax seal to open 💌
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Two Bottom Navigation Buttons & Sweet Sign-off -->
+    <footer class="mt-10 pt-4 text-center">
+      <div class="bottom-nav-wrap mb-6">
+        <button type="button" id="prevMonthBtn" class="bottom-nav-btn" disabled>
+          <span>←</span>
+          <span>Previous Month</span>
+        </button>
+
+        <button type="button" id="nextMonthBtn" class="bottom-nav-btn primary">
+          <span>Next Month</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <p class="font-handwriting text-2xl sm:text-3xl text-[#f7c8d9]">
+        made with all my ❤️, just for you ✨
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Hidden Continuous Background Audio -->
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <!-- ==================== SECRET LOVE LETTER POPUP MODAL ==================== -->
+  <div
+    id="loveLetterModal"
+    class="letter-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letterModalTitle"
+  >
+    <div class="letter-sheet">
+      <button type="button" id="closeLetterBtn" class="letter-close-btn" aria-label="Close letter">
+        ✕
+      </button>
+
+      <div class="text-center mb-5 clear-both">
+        <span class="inline-block text-2xl mb-1">💌</span>
+        <h3 id="letterModalTitle" class="font-script text-3xl sm:text-4xl md:text-5xl text-[#c94a74]">
+          To My Favorite Person ❤️
+        </h3>
+        <p class="font-handwriting text-xl text-[#a66c81] mt-1">December 2026 — One Whole Year of Us, Forever to Go ♾️</p>
+      </div>
+
+      <!-- EDIT YOUR PERSONAL LOVE LETTER TEXT RIGHT HERE -->
+      <div class="letter-body-lines">
+        <p class="mb-4">My love,</p>
+        <p class="mb-4">
+          December is finally here, and as this year comes to a close, I find myself looking back in complete disbelief at how far we have come. <br /><br />
+          Think about it—just one year ago, at the very end of December, I stumbled into a random game lobby completely by accident, having zero clue that I was about to meet the love of my life. Neither of us knew what was coming for us. From hearing your voice for the first time, to begging you to meet me while you kept asking "Milna hi kyu hai?", to you literally Googling "infatuation" to convince yourself I wasn't serious—you really tried your hardest to reject me, didn't you? Jokes on you, though, because look at us now: you're stuck with me, and I finally have you right where I always dreamed you’d be. <br /><br />
+          Every time I look at you, I still get caught in the exact same spell. I could spend a lifetime admiring the warmth of your coffee-brown eyes, the soft curve of your rose-like lips, those strawberry-red cheeks that blush so effortlessly, and a face I genuinely cannot stop staring at. Loving you has turned ordinary days into my favorite memories, and even through distance, busy schedules, and every little test this year threw at us, we only grew stronger. <br /><br />
+          As this December closes one chapter and opens a brand-new year, my biggest wish is simple: I am forever waiting for more of us to come. More late-night laughs, more secret rickshaw kisses, more seasons side by side—until the day I finally get to keep my promise, put a ring on your finger for good, and call you my wife.
+        </p>
+        <p class="mb-4">
+          Thank you for being my favorite accident, Priya. Here is to this year, to next year, and to the rest of our lives together.
+        </p>
+        <p class="text-right font-script text-2xl sm:text-3xl text-[#c94a74] mt-6">
+          Forever yours ❤️<br />
+          Rudruuu
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BLACK "I LOVE YOU FOREVER" FINALE PAGE ==================== -->
+  <div id="foreverScreen" class="forever-screen" aria-hidden="true">
+    <div id="foreverHeartsField" class="forever-hearts-field"></div>
+
+    <div class="forever-content">
+      <div class="text-4xl sm:text-5xl mb-4 animate-bounce">❤️</div>
+      <h2 class="forever-title">I Love You Forever ❤️</h2>
+      <p class="font-handwriting text-2xl sm:text-3xl text-pink-200/90 mt-4">
+        in every lifetime, in every universe, it's always you ✨
+      </p>
+      <button type="button" id="backToScrapbookBtn" class="forever-back-btn">
+        KISS HIM!! ♡
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const pages = Array.from(document.querySelectorAll('.month-page'));
+      const pills = Array.from(document.querySelectorAll('.month-pill'));
+      const monthTabs = document.getElementById('monthTabs');
+      const scrollLeftBtn = document.getElementById('scrollTabsLeft');
+      const scrollRightBtn = document.getElementById('scrollTabsRight');
+      const prevBtn = document.getElementById('prevMonthBtn');
+      const nextBtn = document.getElementById('nextMonthBtn');
+      let currentIndex = 0;
+
+      // Mark any photo-frame containing an <img> (fallback for older browsers without :has())
+      document.querySelectorAll('.photo-frame').forEach((frame) => {
+        if (frame.querySelector('img')) {
+          frame.classList.add('has-photo');
+        }
+      });
+
+      function showMonth(index, shouldScroll = true) {
+        if (index < 0 || index >= pages.length) return;
+        currentIndex = index;
+
+        pages.forEach((page, i) => {
+          page.classList.toggle('active', i === currentIndex);
+        });
+
+        pills.forEach((pill, i) => {
+          const isActive = i === currentIndex;
+          pill.classList.toggle('active', isActive);
+          if (isActive) {
+            pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === pages.length - 1;
+
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      // Interactive horizontal scrolling for the month tabs (arrows, wheel, and click-and-drag)
+      scrollLeftBtn.addEventListener('click', () => {
+        monthTabs.scrollBy({ left: -240, behavior: 'smooth' });
+      });
+
+      scrollRightBtn.addEventListener('click', () => {
+        monthTabs.scrollBy({ left: 240, behavior: 'smooth' });
+      });
+
+      monthTabs.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          monthTabs.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+      let hasDragged = false;
+
+      monthTabs.addEventListener('mousedown', (e) => {
+        isDown = true;
+        hasDragged = false;
+        monthTabs.classList.add('is-dragging');
+        startX = e.pageX - monthTabs.offsetLeft;
+        scrollStart = monthTabs.scrollLeft;
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDown = false;
+        monthTabs.classList.remove('is-dragging');
+      });
+
+      monthTabs.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - monthTabs.offsetLeft;
+        const walk = (x - startX) * 1.4;
+        if (Math.abs(walk) > 5) hasDragged = true;
+        monthTabs.scrollLeft = scrollStart - walk;
+      });
+
+      pills.forEach((pill, index) => {
+        pill.addEventListener('click', (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            return;
+          }
+          showMonth(index, false);
+        });
+      });
+
+      prevBtn.addEventListener('click', () => showMonth(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showMonth(currentIndex + 1));
+
+      // ==================== MOBILE LEFT/RIGHT SWIPE BETWEEN MONTHS ====================
+      const foreverScreen = document.getElementById('foreverScreen');
+      const loveLetterModal = document.getElementById('loveLetterModal');
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let ignoreSwipe = false;
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (
+          monthTabs.contains(e.target) ||
+          loveLetterModal.classList.contains('open') ||
+          foreverScreen.classList.contains('active')
+        ) {
+          ignoreSwipe = true;
+          return;
+        }
+        ignoreSwipe = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (ignoreSwipe || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+          if (dx < 0) {
+            showMonth(currentIndex + 1);
+          } else {
+            showMonth(currentIndex - 1);
+          }
+        }
+      }, { passive: true });
+
+      // ==================== SEAMLESS BACKGROUND SONG LOOP ====================
+      const songs = [
+        './Audio/Elvis_Presle_-_Can_t_Help_Falling_in_Love_(mp3.pm).mp3',
+        './Audio/Calum Scott - You Are The Reason (MP3_320K).mp3',
+        './Audio/arctic_monkey_-_i_wanna_be_yours_(mp3.pm).mp3',
+        './Audio/Those_Eyes_-_New_West_(mp3.pm).mp3'
+      ];
+
+      const bgAudio = document.getElementById('bgAudio');
+      let currentSongIndex = 0;
+      let musicStarted = false;
+
+      bgAudio.src = songs[0];
+
+      function playCurrentSong() {
+        bgAudio.play().then(() => {
+          musicStarted = true;
+        }).catch(() => {
+          // Will retry on next click/tap if blocked
+        });
+      }
+
+      function handleFirstInteraction() {
+        if (musicStarted && !bgAudio.paused) return;
+        playCurrentSong();
+      }
+
+      ['click', 'pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, handleFirstInteraction, { passive: true });
+      });
+
+      bgAudio.addEventListener('ended', () => {
+        currentSongIndex = (currentSongIndex + 1) % songs.length;
+        bgAudio.src = songs[currentSongIndex];
+        playCurrentSong();
+      });
+
+      // ==================== WAX-SEALED ENVELOPE, LOVE LETTER & FOREVER BLACK PAGE ====================
+      const waxEnvelope = document.getElementById('waxEnvelope');
+      const closeLetterBtn = document.getElementById('closeLetterBtn');
+      const foreverHeartsField = document.getElementById('foreverHeartsField');
+      const backToScrapbookBtn = document.getElementById('backToScrapbookBtn');
+      let foreverInterval = null;
+
+      function spawnHeartBurst(originX, originY) {
+        const icons = ['❤️', '🥰', '💖', '✨', '🌸', '😘'];
+        for (let i = 0; i < 16; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'burst-heart';
+          spark.textContent = icons[Math.floor(Math.random() * icons.length)];
+          spark.style.left = `${originX}px`;
+          spark.style.top = `${originY}px`;
+
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+          const dist = 75 + Math.random() * 115;
+          spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          spark.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+          spark.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1150);
+        }
+      }
+
+      function spawnForeverHeart() {
+        const icons = ['❤️', '💖', '😘', '💗', '💓', '🥰', '♥'];
+        const el = document.createElement('span');
+        el.className = 'forever-heart-particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 24}px`;
+        el.style.color = '#ff4d88';
+        el.style.animationDuration = `${6 + Math.random() * 6}s`;
+        foreverHeartsField.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 13000);
+      }
+
+      function showForeverBlackPage() {
+        foreverScreen.classList.add('active');
+        foreverScreen.setAttribute('aria-hidden', 'false');
+
+        // Fill the black screen with hearts right away and keep them rising continuously
+        for (let i = 0; i < 28; i++) {
+          setTimeout(spawnForeverHeart, i * 110);
+        }
+        if (!foreverInterval) {
+          foreverInterval = setInterval(spawnForeverHeart, 260);
+        }
+      }
+
+      function hideForeverBlackPage() {
+        foreverScreen.classList.remove('active');
+        foreverScreen.setAttribute('aria-hidden', 'true');
+        if (foreverInterval) {
+          clearInterval(foreverInterval);
+          foreverInterval = null;
+        }
+        foreverHeartsField.innerHTML = '';
+      }
+
+      function openLoveLetter(e) {
+        const rect = waxEnvelope.getBoundingClientRect();
+        const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+        const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+
+        waxEnvelope.classList.add('is-open');
+        spawnHeartBurst(cx, cy);
+
+        setTimeout(() => {
+          loveLetterModal.classList.add('open');
+        }, 380);
+      }
+
+      function closeLoveLetterAndRevealForever() {
+        loveLetterModal.classList.remove('open');
+        setTimeout(() => {
+          waxEnvelope.classList.remove('is-open');
+          showForeverBlackPage();
+        }, 280);
+      }
+
+      waxEnvelope.addEventListener('click', openLoveLetter);
+      waxEnvelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLoveLetter(e);
+        }
+      });
+
+      closeLetterBtn.addEventListener('click', closeLoveLetterAndRevealForever);
+      loveLetterModal.addEventListener('click', (e) => {
+        if (e.target === loveLetterModal) {
+          closeLoveLetterAndRevealForever();
+        }
+      });
+
+      backToScrapbookBtn.addEventListener('click', hideForeverBlackPage);
+
+      // Support Left / Right arrow keys & Escape for modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && loveLetterModal.classList.contains('open')) {
+          closeLoveLetterAndRevealForever();
+          return;
+        }
+        if (loveLetterModal.classList.contains('open') || foreverScreen.classList.contains('active')) return;
+        if (e.key === 'ArrowLeft') showMonth(currentIndex - 1);
+        if (e.key === 'ArrowRight') showMonth(currentIndex + 1);
+      });
+
+      // Gentle floating hearts generator
+      const heartsContainer = document.getElementById('floatingHearts');
+      const heartSymbols = ['♡', '😍', '🌸', '❤️', '😘'];
+
+      function createFloatingHeart() {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${12 + Math.random() * 12}px`;
+        el.style.color = '#ff9ec0';
+        el.style.animationDuration = `${11 + Math.random() * 9}s`;
+        el.style.animationDelay = `${Math.random() * 3}s`;
+        heartsContainer.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 22000);
+      }
+
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createFloatingHeart, i * 900);
+      }
+      setInterval(createFloatingHeart, 2400);
+    })();
+  </script>
+</body>
+</html>
