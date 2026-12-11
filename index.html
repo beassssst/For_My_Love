@@ -761,17 +761,20 @@
       z-index: 2;
     }
 
-    /* Peeking stationery slip inside */
+    /* Vivid All-Months Rainbow-Pastel Peeking Stationery Slip Inside Envelope */
     .envelope-letter-peek {
       position: absolute;
       left: 8%;
       right: 8%;
       bottom: 16px;
       height: 70%;
-      background: #fffdf9 !important;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(253, 186, 116, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 25%, rgba(147, 197, 253, 0.45) 0%, transparent 45%),
+        linear-gradient(135deg, #ffe4ef 0%, #fef3c7 35%, #e0f2fe 70%, #f3e8ff 100%) !important;
       border-radius: 12px;
-      border: 1px solid #f8bbd0;
-      box-shadow: 0 4px 12px rgba(194, 114, 142, 0.14);
+      border: 1.5px solid #f472b6;
+      box-shadow: 0 6px 16px rgba(194, 72, 122, 0.24);
       z-index: 1;
       display: flex;
       flex-direction: column;
@@ -861,14 +864,14 @@
       box-shadow: 0 3px 10px rgba(194, 96, 132, 0.14);
     }
 
-    /* ==================== ROMANTIC LOVE LETTER MODAL ==================== */
+    /* ==================== VIVID ALL-SEASONS SECRET LOVE LETTER MODAL ==================== */
     .letter-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(22, 6, 14, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(22, 6, 14, 0.74);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -890,14 +893,22 @@
       max-height: 85dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background: linear-gradient(180deg, #fffefb 0%, #fff7fa 100%) !important;
-      color: #4a2030 !important;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(165, 180, 252, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 92% 14%, rgba(251, 113, 133, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 12% 52%, rgba(251, 191, 36, 0.32) 0%, transparent 46%),
+        radial-gradient(circle at 90% 56%, rgba(96, 165, 250, 0.35) 0%, transparent 46%),
+        radial-gradient(circle at 18% 92%, rgba(167, 139, 250, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 88% 90%, rgba(251, 146, 60, 0.36) 0%, transparent 46%),
+        linear-gradient(155deg, #ffe8f2 0%, #fef3c7 34%, #e0f2fe 68%, #f3e8ff 100%) !important;
+      color: #421728 !important;
       color-scheme: light !important;
-      border-radius: 24px;
-      border: 1.5px solid #f4a4c0;
+      border-radius: 26px;
+      border: 2px solid #f472b6;
       box-shadow:
-        0 26px 65px rgba(12, 2, 7, 0.55),
-        inset 0 0 0 6px rgba(255, 236, 243, 0.65);
+        0 28px 70px rgba(12, 2, 7, 0.6),
+        0 0 36px rgba(244, 114, 182, 0.35),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.62);
       padding: clamp(22px, 4vw, 44px);
       transform: translateY(24px) scale(0.94);
       transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -916,31 +927,38 @@
       width: 40px;
       height: 40px;
       border-radius: 999px;
-      border: 1px solid #f8bbd0;
-      background: #ffffff !important;
-      color: #c94a74 !important;
+      border: 1.5px solid #f472b6;
+      background: rgba(255, 255, 255, 0.92) !important;
+      color: #be185d !important;
       font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(216, 90, 130, 0.18);
+      box-shadow: 0 4px 14px rgba(190, 24, 93, 0.22);
       transition: all 0.2s ease;
     }
 
     .letter-close-btn:hover {
-      background: #fff0f5 !important;
+      background: #ffffff !important;
       transform: scale(1.08);
     }
 
     .letter-body-lines {
-      background: transparent;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.52);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      padding: clamp(16px, 2.8vw, 26px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: clamp(0.98rem, 1.15vw, 1.1rem);
-      font-weight: 450;
+      font-weight: 500;
       line-height: 1.85;
-      color: #4a2030 !important;
+      color: #3f1526 !important;
       clear: both;
     }
 
@@ -964,12 +982,12 @@
       }
     }
 
-    /* ==================== BLACK "I LOVE YOU FOREVER" FINALE PAGE ==================== */
+    /* ==================== PHOTO COLLAGE "I LOVE YOU FOREVER" FINALE PAGE ==================== */
     .forever-screen {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: #000000 !important;
+      background: #14060d !important;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -987,12 +1005,84 @@
       pointer-events: auto;
     }
 
+    /* 3-Row Continuous Polaroid Collage Background */
+    .collage-backdrop {
+      position: absolute;
+      inset: -24px;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+      padding: 14px 0;
+      transform: rotate(-4deg) scale(1.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .collage-track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .collage-track.scroll-left {
+      animation: collageMarqueeLeft 48s linear infinite;
+    }
+
+    .collage-track.scroll-right {
+      animation: collageMarqueeRight 54s linear infinite;
+    }
+
+    @keyframes collageMarqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes collageMarqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .collage-tile {
+      flex-shrink: 0;
+      width: clamp(125px, 17vw, 205px);
+      height: clamp(150px, 21vw, 245px);
+      background: #ffffff !important;
+      padding: 7px 7px 22px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    /* Soft dark-plum vignette so center text stays crisp & readable over the photos */
+    .collage-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(20, 5, 13, 0.78) 0%, rgba(16, 4, 10, 0.52) 55%, rgba(12, 3, 8, 0.72) 100%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
     .forever-hearts-field {
       position: absolute;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 2;
     }
 
     .forever-heart-particle {
@@ -1023,8 +1113,15 @@
 
     .forever-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       max-width: 780px;
+      padding: clamp(20px, 4vw, 36px);
+      border-radius: 28px;
+      background: rgba(24, 6, 15, 0.52);
+      border: 1px solid rgba(255, 158, 192, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       transform: scale(0.9);
       transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -1035,13 +1132,13 @@
 
     .forever-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.6rem, 8vw, 5.4rem);
+      font-size: clamp(2.5rem, 8vw, 5.2rem);
       font-weight: 700;
       line-height: 1.15;
-      color: #ff4d88 !important;
+      color: #ff699c !important;
       text-shadow:
-        0 0 24px rgba(255, 77, 136, 0.75),
-        0 0 55px rgba(255, 42, 112, 0.45);
+        0 0 24px rgba(255, 77, 136, 0.85),
+        0 0 55px rgba(255, 42, 112, 0.55);
       animation: foreverHeartbeat 2.4s ease-in-out infinite;
     }
 
@@ -1049,37 +1146,39 @@
       0%, 100% {
         transform: scale(1);
         text-shadow:
-          0 0 24px rgba(255, 77, 136, 0.75),
-          0 0 55px rgba(255, 42, 112, 0.45);
+          0 0 24px rgba(255, 77, 136, 0.85),
+          0 0 55px rgba(255, 42, 112, 0.55);
       }
       50% {
         transform: scale(1.04);
         text-shadow:
-          0 0 34px rgba(255, 107, 157, 0.95),
-          0 0 75px rgba(255, 42, 112, 0.65);
+          0 0 34px rgba(255, 133, 174, 0.98),
+          0 0 75px rgba(255, 42, 112, 0.72);
       }
     }
 
     .forever-back-btn {
-      margin-top: 34px;
-      padding: 12px 26px;
-      min-height: 46px;
+      margin-top: 28px;
+      padding: 13px 28px;
+      min-height: 48px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 143, 179, 0.4);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffb8d0 !important;
+      border: 1.5px solid rgba(255, 143, 179, 0.65);
+      background: linear-gradient(135deg, rgba(255, 122, 168, 0.28) 0%, rgba(225, 59, 114, 0.36) 100%);
+      color: #ffe3ed !important;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       cursor: pointer;
+      box-shadow: 0 8px 24px rgba(225, 59, 114, 0.32);
       transition: all 0.25s ease;
     }
 
     .forever-back-btn:hover {
-      background: rgba(255, 77, 136, 0.24);
-      border-color: #ff7aa8;
+      background: linear-gradient(135deg, #ff7aa8 0%, #e13b72 100%);
+      border-color: #ff9ec0;
       color: #ffffff !important;
+      transform: translateY(-2px);
     }
 
     /* Sweet Bottom Navigation Buttons (Responsive for Mobile & PC) */
@@ -1162,7 +1261,7 @@
       </div>
 
       <h2 id="lobbyHeading" class="font-script text-3xl sm:text-4xl font-bold text-[#c93b6b] leading-tight">
-        Player 2 Found: Priya ❤️
+        Player 2 Found
       </h2>
       <p class="mt-2.5 text-sm sm:text-[15px] text-[#7a4559] leading-relaxed">
         You downloaded a random game by mistake and wandered into my lobby. Twelve months later, you're still my favorite teammate.
@@ -1172,7 +1271,7 @@
         <div class="player-slot-box">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Player 1 • Host</div>
-            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Rudruuu</div>
+            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Beassssst</div>
           </div>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">Waiting since 11 PM</span>
         </div>
@@ -1180,7 +1279,7 @@
         <div class="player-slot-box">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Player 2 • Matched</div>
-            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Priya 💕</div>
+            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Ukiyo 🕊️✨</div>
           </div>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">Joined by mistake ✨</span>
         </div>
@@ -2046,8 +2145,8 @@
               aria-label="Open secret love letter"
             >
               <div class="envelope-letter-peek">
-                <span class="font-script text-lg sm:text-xl font-bold text-[#c94a74]">For the love of my life ❤️</span>
-                <span class="text-xs sm:text-sm text-[#8e566b] mt-1.5">a little secret note just for you...</span>
+                <span class="font-script text-lg sm:text-xl font-bold text-[#be185d]">For the love of my life ❤️</span>
+                <span class="text-xs sm:text-sm text-[#703048] font-medium mt-1.5">a little secret note just for you...</span>
               </div>
               <div class="envelope-pocket-left"></div>
               <div class="envelope-pocket-right"></div>
@@ -2103,12 +2202,12 @@
         ✕
       </button>
 
-      <div class="text-center mb-5 clear-both">
+      <div class="text-center mb-5 clear-both relative z-10">
         <span class="inline-block text-2xl mb-1">💌</span>
-        <h3 id="letterModalTitle" class="font-script text-2xl sm:text-4xl text-[#c94a74]">
+        <h3 id="letterModalTitle" class="font-script text-2xl sm:text-4xl text-[#be185d]">
           To My Favorite Person ❤️
         </h3>
-        <p class="font-handwriting text-sm sm:text-base text-[#965b71] mt-1">December 2026 — One Whole Year of Us, Forever to Go ♾️</p>
+        <p class="font-handwriting text-sm sm:text-base text-[#7c3550] font-medium mt-1">December 2026 — One Whole Year of Us, Forever to Go ♾️</p>
       </div>
 
       <!-- PERSONAL LOVE LETTER TEXT -->
@@ -2123,22 +2222,26 @@
         <p class="mb-4">
           Thank you for being my favorite accident, Priya. Here is to this year, to next year, and to the rest of our lives together.
         </p>
-        <p class="text-right font-script text-xl sm:text-2xl font-bold text-[#c94a74] mt-6">
-          Forever yours ❤️<br />
-          Rudruuu
+        <p class="text-right font-script text-xl sm:text-2xl font-bold text-[#be185d] mt-6">
+          Forever yours<br />
+          Rudruuu ❤️
         </p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== BLACK "I LOVE YOU FOREVER" FINALE PAGE ==================== -->
+  <!-- ==================== PHOTO COLLAGE "I LOVE YOU FOREVER" FINALE PAGE ==================== -->
   <div id="foreverScreen" class="forever-screen" aria-hidden="true">
+    <!-- Auto-populated 3-row Polaroid collage of every photo used in the scrapbook -->
+    <div id="collageBackdrop" class="collage-backdrop" aria-hidden="true"></div>
+    <div class="collage-vignette" aria-hidden="true"></div>
+
     <div id="foreverHeartsField" class="forever-hearts-field"></div>
 
     <div class="forever-content">
       <div class="text-4xl sm:text-5xl mb-4 animate-bounce">❤️</div>
       <h2 class="forever-title">I Love You Forever ❤️</h2>
-      <p class="font-handwriting text-lg sm:text-2xl text-pink-200/90 mt-4">
+      <p class="font-handwriting text-lg sm:text-2xl text-pink-200/95 mt-4">
         in every lifetime, in every universe, it's always you ✨
       </p>
       <button type="button" id="backToScrapbookBtn" class="forever-back-btn">
@@ -2321,7 +2424,51 @@
         playCurrentSong();
       });
 
-      // ==================== WAX-SEALED ENVELOPE, LOVE LETTER & FOREVER BLACK PAGE ====================
+      // ==================== BUILD PHOTO COLLAGE FOR THE FINALE SCREEN ====================
+      const collageBackdrop = document.getElementById('collageBackdrop');
+      let collageBuilt = false;
+
+      function buildPhotoCollage() {
+        if (collageBuilt) return;
+        const allImgs = Array.from(document.querySelectorAll('#pagesContainer .photo-frame img'));
+        if (!allImgs.length) return;
+        collageBuilt = true;
+
+        const rowCount = 3;
+        const rows = [[], [], []];
+        allImgs.forEach((img, idx) => {
+          rows[idx % rowCount].push({
+            src: img.getAttribute('src'),
+            alt: img.getAttribute('alt') || 'Our Memory'
+          });
+        });
+
+        rows.forEach((items, rowIdx) => {
+          const track = document.createElement('div');
+          track.className = `collage-track ${rowIdx % 2 === 0 ? 'scroll-left' : 'scroll-right'}`;
+
+          // Duplicate items twice so the horizontal loop is seamless
+          const loopItems = items.concat(items);
+          loopItems.forEach((photo, i) => {
+            const tile = document.createElement('div');
+            tile.className = 'collage-tile';
+            const tilt = ((i + rowIdx) % 3 - 1) * 2.2;
+            tile.style.transform = `rotate(${tilt}deg)`;
+
+            const imageEl = document.createElement('img');
+            imageEl.src = photo.src;
+            imageEl.alt = photo.alt;
+            imageEl.loading = 'lazy';
+
+            tile.appendChild(imageEl);
+            track.appendChild(tile);
+          });
+
+          collageBackdrop.appendChild(track);
+        });
+      }
+
+      // ==================== WAX-SEALED ENVELOPE, LOVE LETTER & COLLAGE FINALE PAGE ====================
       const waxEnvelope = document.getElementById('waxEnvelope');
       const closeLetterBtn = document.getElementById('closeLetterBtn');
       const foreverHeartsField = document.getElementById('foreverHeartsField');
@@ -2375,11 +2522,12 @@
         }, 13000);
       }
 
-      function showForeverBlackPage() {
+      function showForeverCollagePage() {
+        buildPhotoCollage();
         foreverScreen.classList.add('active');
         foreverScreen.setAttribute('aria-hidden', 'false');
 
-        // Fill the black screen with hearts right away and keep them rising continuously
+        // Fill the screen with rising hearts right away and keep them floating continuously
         for (let i = 0; i < 28; i++) {
           setTimeout(spawnForeverHeart, i * 110);
         }
@@ -2388,7 +2536,7 @@
         }
       }
 
-      function hideForeverBlackPage() {
+      function hideForeverCollagePage() {
         foreverScreen.classList.remove('active');
         foreverScreen.setAttribute('aria-hidden', 'true');
         if (foreverInterval) {
@@ -2415,7 +2563,7 @@
         loveLetterModal.classList.remove('open');
         setTimeout(() => {
           waxEnvelope.classList.remove('is-open');
-          showForeverBlackPage();
+          showForeverCollagePage();
         }, 280);
       }
 
@@ -2434,7 +2582,7 @@
         }
       });
 
-      backToScrapbookBtn.addEventListener('click', hideForeverBlackPage);
+      backToScrapbookBtn.addEventListener('click', hideForeverCollagePage);
 
       // Support Left / Right arrow keys & Escape for modal
       document.addEventListener('keydown', (e) => {
