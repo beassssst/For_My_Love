@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
     rel="stylesheet"
   />
 
@@ -20,10 +20,10 @@
       --bg-deep-1: #341324;
       --bg-deep-2: #541f3a;
       --bg-deep-3: #260d1a;
-      --rose-text: #7a3e54;
-      --rose-soft: #a66c81;
+      --rose-text: #4a2030;
+      --rose-soft: #965b71;
       --rose-accent: #f48fb1;
-      --rose-deep: #d85a82;
+      --rose-deep: #c93b6b;
       --border-pastel: #f8bbd0;
     }
 
@@ -39,11 +39,10 @@
       min-height: 100vh;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
     }
 
     body {
-      font-family: 'Quicksand', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--rose-text);
       background:
         radial-gradient(circle at 20% 15%, rgba(168, 56, 102, 0.38) 0%, transparent 48%),
@@ -52,6 +51,7 @@
       background-attachment: fixed;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Full-area responsive container for both PC & Mobile */
@@ -63,6 +63,120 @@
       flex-direction: column;
       justify-content: space-between;
       padding: clamp(16px, 3vw, 40px) clamp(14px, 3.5vw, 56px) 44px;
+    }
+
+    /* ==================== PLAYER 2 FOUND: WEPLAY LOBBY OPENING SCREEN ==================== */
+    .lobby-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(196, 62, 114, 0.45) 0%, transparent 55%),
+        linear-gradient(160deg, #240b18 0%, #3d1429 50%, #1a0711 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .lobby-overlay.dismissed {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lobby-card {
+      width: 100%;
+      max-width: 470px;
+      background: rgba(255, 250, 252, 0.97) !important;
+      color: #4a2030 !important;
+      color-scheme: light !important;
+      border-radius: 28px;
+      border: 1.5px solid rgba(255, 182, 209, 0.85);
+      box-shadow:
+        0 28px 70px rgba(8, 2, 5, 0.68),
+        0 0 40px rgba(255, 117, 164, 0.28);
+      padding: clamp(24px, 4.5vw, 38px);
+      text-align: center;
+      animation: lobbyFloatIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes lobbyFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .lobby-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff0f5;
+      border: 1px solid #f8bbd0;
+      color: #c93b6b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lobby-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+
+    .player-slot-box {
+      background: #fff7fa;
+      border: 1px solid #f7d2e0;
+      border-radius: 16px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .lobby-accept-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff7aa8 0%, #e13b72 100%) !important;
+      color: #ffffff !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225, 59, 114, 0.38);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .lobby-accept-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 34px rgba(225, 59, 114, 0.48);
+    }
+
+    .lobby-accept-btn:active {
+      transform: scale(0.98);
     }
 
     /* Soft floating hearts in background */
@@ -101,11 +215,13 @@
 
     /* Typography helpers */
     .font-script {
-      font-family: 'Dancing Script', cursive;
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.015em;
     }
 
     .font-handwriting {
-      font-family: 'Caveat', cursive;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
     }
 
     /* Interactive Horizontally Scrollable Month Ribbon */
@@ -192,7 +308,7 @@
       padding: 8px 16px;
       min-height: 38px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: #ffe3ed;
       background: rgba(255, 255, 255, 0.14);
@@ -399,30 +515,165 @@
       display: none;
     }
 
-    /* Full-width Clean Love-Note Card below the photos (No lines in between) */
+    /* ==================== SEASONAL LOVE-NOTE STATIONERY CARDS ==================== */
     .love-note-card {
       position: relative;
       width: 100%;
-      background: #fffdf9 !important;
-      background-color: #fffdf9 !important;
-      color: #6f384c !important;
+      max-width: 1060px;
+      margin-left: auto;
+      margin-right: auto;
+      background: var(--card-paper-bg, #fffdf9) !important;
+      color: var(--card-ink, #4a2030) !important;
       color-scheme: light !important;
-      border-radius: 22px;
-      border: 1px solid rgba(255, 205, 222, 0.85);
+      border-radius: 24px;
+      border: 1.5px solid var(--card-border, rgba(255, 205, 222, 0.85));
       box-shadow:
-        0 18px 40px rgba(15, 4, 10, 0.36),
-        inset 0 0 0 6px rgba(255, 236, 244, 0.65);
-      padding: clamp(20px, 3vw, 36px);
+        0 18px 42px rgba(15, 4, 10, 0.36),
+        inset 0 0 0 6px var(--card-inner-ring, rgba(255, 236, 244, 0.65));
+      padding: clamp(22px, 3.2vw, 42px);
+      overflow: hidden;
+    }
+
+    /* Top-right & bottom-right delicate seasonal watermarks */
+    .card-corner-watermark {
+      position: absolute;
+      bottom: -14px;
+      right: 12px;
+      font-size: clamp(5.5rem, 11vw, 8.8rem);
+      line-height: 1;
+      opacity: 0.085;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(-10deg);
+      z-index: 0;
+    }
+
+    .card-top-watermark {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      font-size: clamp(2.1rem, 3.5vw, 2.9rem);
+      line-height: 1;
+      opacity: 0.16;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(10deg);
+      z-index: 0;
+    }
+
+    .love-note-header,
+    .lined-paper {
+      position: relative;
+      z-index: 1;
+    }
+
+    .love-note-title {
+      color: var(--card-title-color, #c94a74) !important;
+    }
+
+    .love-note-accent-icon {
+      color: var(--card-accent-color, #f48fb1) !important;
+    }
+
+    /* Per-month subtle seasonal paper tints */
+    .theme-jan {
+      --card-paper-bg: linear-gradient(155deg, #fffcfd 0%, #f6f8ff 100%);
+      --card-border: #d9e2ff;
+      --card-inner-ring: rgba(226, 234, 255, 0.65);
+      --card-title-color: #7c4d8b;
+      --card-accent-color: #a5b4fc;
+    }
+
+    .theme-feb {
+      --card-paper-bg: linear-gradient(155deg, #fffbfc 0%, #fff0f5 100%);
+      --card-border: #fbcfe8;
+      --card-inner-ring: rgba(252, 231, 243, 0.72);
+      --card-title-color: #be185d;
+      --card-accent-color: #f472b6;
+    }
+
+    .theme-mar {
+      --card-paper-bg: linear-gradient(155deg, #fffdfb 0%, #fff4f7 100%);
+      --card-border: #fecdd3;
+      --card-inner-ring: rgba(255, 228, 230, 0.72);
+      --card-title-color: #be3b64;
+      --card-accent-color: #fb7185;
+    }
+
+    .theme-apr {
+      --card-paper-bg: linear-gradient(155deg, #fffef9 0%, #fefce8 100%);
+      --card-border: #fde68a;
+      --card-inner-ring: rgba(254, 249, 195, 0.75);
+      --card-title-color: #a16207;
+      --card-accent-color: #f59e0b;
+    }
+
+    .theme-may {
+      --card-paper-bg: linear-gradient(155deg, #fffdf8 0%, #ffedd5 100%);
+      --card-border: #fed7aa;
+      --card-inner-ring: rgba(255, 237, 213, 0.75);
+      --card-title-color: #b45309;
+      --card-accent-color: #fb923c;
+    }
+
+    .theme-jun {
+      --card-paper-bg: linear-gradient(155deg, #fffbfb 0%, #ffe4e6 100%);
+      --card-border: #fda4af;
+      --card-inner-ring: rgba(255, 228, 230, 0.72);
+      --card-title-color: #be123c;
+      --card-accent-color: #f43f5e;
+    }
+
+    .theme-jul {
+      --card-paper-bg: linear-gradient(155deg, #fcfdff 0%, #eff6ff 100%);
+      --card-border: #bfdbfe;
+      --card-inner-ring: rgba(219, 234, 254, 0.72);
+      --card-title-color: #2563eb;
+      --card-accent-color: #60a5fa;
+    }
+
+    .theme-aug {
+      --card-paper-bg: linear-gradient(155deg, #fdfcff 0%, #f5f3ff 100%);
+      --card-border: #ddd6fe;
+      --card-inner-ring: rgba(237, 233, 254, 0.72);
+      --card-title-color: #6d28d9;
+      --card-accent-color: #a78bfa;
+    }
+
+    .theme-sep {
+      --card-paper-bg: linear-gradient(155deg, #fcfcff 0%, #eef2ff 100%);
+      --card-border: #c7d2fe;
+      --card-inner-ring: rgba(224, 231, 255, 0.72);
+      --card-title-color: #4338ca;
+      --card-accent-color: #818cf8;
+    }
+
+    .theme-oct {
+      --card-paper-bg: linear-gradient(155deg, #fffdf7 0%, #fef3c7 100%);
+      --card-border: #fcd34d;
+      --card-inner-ring: rgba(254, 243, 199, 0.78);
+      --card-title-color: #b45309;
+      --card-accent-color: #f59e0b;
+    }
+
+    .theme-nov {
+      --card-paper-bg: linear-gradient(155deg, #fffcfb 0%, #fae8e0 100%);
+      --card-border: #f5c6b3;
+      --card-inner-ring: rgba(250, 232, 224, 0.75);
+      --card-title-color: #9a3412;
+      --card-accent-color: #ea580c;
     }
 
     .lined-paper {
       background: transparent;
-      line-height: 1.65;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+      font-weight: 450;
+      line-height: 1.85;
+      letter-spacing: 0.005em;
       min-height: 140px;
-      font-family: 'Caveat', cursive;
-      font-size: clamp(1.38rem, 1.7vw, 1.75rem);
-      color: #6f384c !important;
-      padding-top: 4px;
+      color: #4a2030 !important;
+      padding-top: 6px;
       word-wrap: break-word;
       overflow-wrap: break-word;
     }
@@ -599,11 +850,12 @@
       transform: translateX(-50%);
       z-index: 4;
       background: rgba(255, 255, 255, 0.96) !important;
-      padding: 5px 16px;
+      padding: 6px 18px;
       border-radius: 999px;
       border: 1px solid #f8bbd0;
-      font-family: 'Caveat', cursive;
-      font-size: clamp(1.2rem, 3.8vw, 1.38rem);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: #b83762 !important;
       white-space: nowrap;
       box-shadow: 0 3px 10px rgba(194, 96, 132, 0.14);
@@ -634,12 +886,12 @@
     .letter-sheet {
       position: relative;
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       max-height: 85dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       background: linear-gradient(180deg, #fffefb 0%, #fff7fa 100%) !important;
-      color: #6b3347 !important;
+      color: #4a2030 !important;
       color-scheme: light !important;
       border-radius: 24px;
       border: 1.5px solid #f4a4c0;
@@ -684,10 +936,11 @@
 
     .letter-body-lines {
       background: transparent;
-      line-height: 1.65;
-      font-family: 'Caveat', cursive;
-      font-size: clamp(1.38rem, 1.8vw, 1.75rem);
-      color: #6b3347 !important;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+      font-weight: 450;
+      line-height: 1.85;
+      color: #4a2030 !important;
       clear: both;
     }
 
@@ -695,7 +948,7 @@
     .burst-heart {
       position: fixed;
       pointer-events: none;
-      z-index: 60;
+      z-index: 90;
       font-size: 1.35rem;
       animation: burstFly 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -781,8 +1034,8 @@
     }
 
     .forever-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(3rem, 9vw, 6.4rem);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 8vw, 5.4rem);
       font-weight: 700;
       line-height: 1.15;
       color: #ff4d88 !important;
@@ -809,20 +1062,22 @@
 
     .forever-back-btn {
       margin-top: 34px;
-      padding: 12px 24px;
+      padding: 12px 26px;
       min-height: 46px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 143, 179, 0.35);
+      border: 1px solid rgba(255, 143, 179, 0.4);
       background: rgba(255, 255, 255, 0.08);
       color: #ffb8d0 !important;
-      font-family: 'Caveat', cursive;
-      font-size: 1.38rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .forever-back-btn:hover {
-      background: rgba(255, 77, 136, 0.2);
+      background: rgba(255, 77, 136, 0.24);
       border-color: #ff7aa8;
       color: #ffffff !important;
     }
@@ -846,8 +1101,8 @@
       min-height: 48px;
       min-width: 155px;
       border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.95rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #c93b6b !important;
       background: #fff5f9 !important;
@@ -861,7 +1116,7 @@
       .bottom-nav-btn {
         flex: 1 1 130px;
         padding: 12px 14px;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         min-width: 0;
       }
     }
@@ -898,6 +1153,49 @@
 </head>
 <body class="antialiased selection:bg-pink-300 selection:text-pink-950">
 
+  <!-- ==================== "PLAYER 2 FOUND: PRIYA" WEPLAY LOBBY OPENING SCREEN ==================== -->
+  <div id="lobbyOverlay" class="lobby-overlay" role="dialog" aria-modal="true" aria-labelledby="lobbyHeading">
+    <div class="lobby-card">
+      <div class="lobby-badge mb-4">
+        <span class="lobby-dot"></span>
+        <span>WePlay Lobby • Dec 2025 → Dec 2026</span>
+      </div>
+
+      <h2 id="lobbyHeading" class="font-script text-3xl sm:text-4xl font-bold text-[#c93b6b] leading-tight">
+        Player 2 Found: Priya ❤️
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-[15px] text-[#7a4559] leading-relaxed">
+        You downloaded a random game by mistake and wandered into my lobby. Twelve months later, you're still my favorite teammate.
+      </p>
+
+      <div class="mt-5 space-y-2.5">
+        <div class="player-slot-box">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Player 1 • Host</div>
+            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Rudruuu</div>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-600">Waiting since 11 PM</span>
+        </div>
+
+        <div class="player-slot-box">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Player 2 • Matched</div>
+            <div class="text-sm sm:text-[15px] font-bold text-[#4a2030]">Priya 💕</div>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">Joined by mistake ✨</span>
+        </div>
+      </div>
+
+      <button type="button" id="acceptLobbyBtn" class="lobby-accept-btn">
+        Accept Invite &amp; Start Our Story 💌
+      </button>
+
+      <p class="mt-3 text-xs text-[#9e687c]">
+        Turn your volume up a little for our songs 🎵
+      </p>
+    </div>
+  </div>
+
   <!-- Soft Floating Hearts Background -->
   <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
 
@@ -912,11 +1210,11 @@
           <span class="uppercase text-[11px] font-semibold tracking-[0.22em] text-pink-200">our little scrapbook</span>
           <span>♡</span>
         </div>
-        <h1 class="font-script text-[2.35rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#ffd6e5] drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
+        <h1 class="font-script text-[2.1rem] leading-tight sm:text-5xl md:text-6xl font-bold text-[#ffd6e5] drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]">
           Me &amp; You, Month by Month ❤️
         </h1>
-        <p class="mt-2 text-sm sm:text-base lg:text-lg text-[#f7c8d9] max-w-xl mx-auto">
-          Every month holds a piece of our story <br />January 2026 - December 2026 ✨
+        <p class="mt-2 text-sm sm:text-base text-[#f7c8d9] max-w-xl mx-auto">
+          Every month holds a piece of our story <br />January 2026 – December 2026 ✨
         </p>
       </header>
 
@@ -955,8 +1253,8 @@
         <!-- ==================== JANUARY 2026 ==================== -->
         <section id="jan-2026" class="month-page active" data-month-index="0">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">January ✨</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">didn't know I'd meet my person by her mistake...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">January ✨</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">didn't know I'd meet my person by her mistake...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -966,7 +1264,7 @@
                 <img src="./Images/JAN 1.jpg" alt="January Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">✨</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -977,7 +1275,7 @@
                 <img src="./Images/JAN 2.jpg" alt="January Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🧸</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -988,7 +1286,7 @@
                 <img src="./Images/JAN 3.jpg" alt="January Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">☕</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -999,16 +1297,18 @@
                 <img src="./Images/JAN 4.jpg" alt="January Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💖</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">January 2026 — My Favorite Accident 💌</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-jan">
+            <span class="card-top-watermark" aria-hidden="true">❄️</span>
+            <span class="card-corner-watermark" aria-hidden="true">🎮</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">January 2026 — My Favorite Accident 💌</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               Our story began in the final, fading days of December—a total accident that changed everything. I was playing a random game called WePlay, completely unaware of what fate had in store. As it turned out, she had downloaded the app by mistake too, and we both ended up in the exact same lobby of "Who's the Werewolf." The moment I heard her voice for the first time, I was completely hooked. <br /><br />
@@ -1027,8 +1327,8 @@
         <!-- ==================== FEBRUARY 2026 ==================== -->
         <section id="feb-2026" class="month-page" data-month-index="1">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">February 💌</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">the month of love...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">February 💌</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">the month of love...</p>
           </div>
 
           <div class="cards-grid two-cards mb-8 sm:mb-10">
@@ -1038,7 +1338,7 @@
                 <img src="./Images/FEB 2.jpg" alt="February Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💘</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1049,16 +1349,18 @@
                 <img src="./Images/FEB 3.jpg" alt="February Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🍫</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">February 2026 — More Than Just a Friend 💘</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-feb">
+            <span class="card-top-watermark" aria-hidden="true">🕷️</span>
+            <span class="card-corner-watermark" aria-hidden="true">💘</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">February 2026 — More Than Just a Friend 💘</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               Then came February—the month of love and Valentine's. <br /><br />
@@ -1077,8 +1379,8 @@
         <!-- ==================== MARCH 2026 ==================== -->
         <section id="mar-2026" class="month-page" data-month-index="2">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">March 🌷</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">colors, laughter, and sunny afternoons...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">March 🌷</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">colors, laughter, and sunny afternoons...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1088,7 +1390,7 @@
                 <img src="./Images/MAR 1.jpg" alt="March Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌷</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1099,7 +1401,7 @@
                 <img src="./Images/MAR 6.jpg" alt="March Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🦋</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1110,7 +1412,7 @@
                 <img src="./Images/MAR 3.jpg" alt="March Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌈</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1121,16 +1423,18 @@
                 <img src="./Images/MAR 5.jpg" alt="March Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">📸</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">March 2026 — A Tiny Penguin &amp; Warm Sunshine 🌷</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-mar">
+            <span class="card-top-watermark" aria-hidden="true">🐧</span>
+            <span class="card-corner-watermark" aria-hidden="true">🌸</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">March 2026 — A Tiny Penguin &amp; Warm Sunshine 🌷</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               March arrived, bringing a deeper connection as I got to know her even better. <br /><br />
@@ -1147,8 +1451,8 @@
         <!-- ==================== APRIL 2026 ==================== -->
         <section id="apr-2026" class="month-page" data-month-index="3">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">April 🌼</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">little adventures, candid moments and realisation...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">April 🌼</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">little adventures, candid moments and realisation...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1158,7 +1462,7 @@
                 <img src="./Images/APR 2.jpg" alt="April Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌼</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1169,7 +1473,7 @@
                 <img src="./Images/APR 3.jpg" alt="April Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🍦</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1180,7 +1484,7 @@
                 <img src="./Images/APR 4.jpg" alt="April Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🫧</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1191,16 +1495,18 @@
                 <img src="./Images/APR 1.jpg" alt="April Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💕</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">April 2026 — Calling It an Official Date 🌼</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-apr">
+            <span class="card-top-watermark" aria-hidden="true">🚂</span>
+            <span class="card-corner-watermark" aria-hidden="true">🌼</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">April 2026 — Calling It an Official Date 🌼</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               April arrived, and with it came the realization that my feelings for her were growing into something much deeper. <br /><br />
@@ -1217,8 +1523,8 @@
         <!-- ==================== MAY 2026 ==================== -->
         <section id="may-2026" class="month-page" data-month-index="4">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">May 🌻</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">golden hour smiles and endless talks...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">May 🌻</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">golden hour smiles and endless talks...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1228,7 +1534,7 @@
                 <img src="./Images/MAY 1.jpg" alt="May Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌻</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1239,7 +1545,7 @@
                 <img src="./Images/MAY 2.jpg" alt="May Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">☀️</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1250,7 +1556,7 @@
                 <img src="./Images/MAY 3.jpg" alt="May Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🍉</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1261,16 +1567,18 @@
                 <img src="./Images/MAY 4.jpg" alt="May Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💓</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">May 2026 — 900 Kilometers &amp; Falling in Love 🌻</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-may">
+            <span class="card-top-watermark" aria-hidden="true">☀️</span>
+            <span class="card-corner-watermark" aria-hidden="true">🌻</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">May 2026 — 900 Kilometers &amp; Falling in Love 🌻</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               May arrived while I was still in my mother's hometown. Even though I was surrounded by the bustle of wedding festivities, our daily phone calls became the highlight of my day—a comforting routine I cherished. Every morning on her metro ride to the office, during her lunch break, and again on her way home, she would call me. I used to pace up and down the terrace just to catch every word of her voice.<br /><br />
@@ -1288,8 +1596,8 @@
         <!-- ==================== JUNE 2026 ==================== -->
         <section id="jun-2026" class="month-page" data-month-index="5">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">June 🍓</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">halfway through the year, still falling harder...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">June 🍓</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">halfway through the year, still falling harder...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1299,7 +1607,7 @@
                 <img src="./Images/JUN 1.jpg" alt="June Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🍓</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1310,7 +1618,7 @@
                 <img src="./Images/JUN 2.jpg" alt="June Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🧁</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1321,7 +1629,7 @@
                 <img src="./Images/JUN 3.jpg" alt="June Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🎀</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1332,16 +1640,18 @@
                 <img src="./Images/JUN 4.jpg" alt="June Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌸</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">June 2026 — The Kiss I Couldn't Hold Back 🍓</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-jun">
+            <span class="card-top-watermark" aria-hidden="true">💋</span>
+            <span class="card-corner-watermark" aria-hidden="true">🍓</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">June 2026 — The Kiss I Couldn't Hold Back 🍓</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               June arrived, carrying a quiet, undeniable truth inside me: I wanted to say the words "I love you" out loud, yet every time she stood in front of me, my voice simply vanished. Something would wash over me the moment I saw her—I would be completely mesmerized by her face, those strawberry-red cheeks, and her coffee-brown eyes that felt like the warmth of winter sunlight. <br /><br />
@@ -1358,8 +1668,8 @@
         <!-- ==================== JULY 2026 ==================== -->
         <section id="jul-2026" class="month-page" data-month-index="6">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">July 🌧️</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">the month everything changed...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">July 🌧️</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">the month everything changed...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1369,7 +1679,7 @@
                 <img src="./Images/JULY 3.jpg" alt="July Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌧️</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1380,7 +1690,18 @@
                 <img src="./Images/JULY 4.jpg" alt="July Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">☂️</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="polaroid-card tilt-left-2">
+              <div class="washi-tape"></div>
+              <div class="photo-frame">
+                <img src="./Images/JULY 8.jpg" alt="July Memory 3" />
+                <div class="empty-slot-hint text-center p-4 text-rose-300">
+                  <span class="text-2xl block mb-1">🍵</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1391,16 +1712,18 @@
                 <img src="./Images/JULY 7.jpg" alt="July Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💖</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">July 2026 — The Day You Officially Became Mine 🌧️</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-jul">
+            <span class="card-top-watermark" aria-hidden="true">💍</span>
+            <span class="card-corner-watermark" aria-hidden="true">🌧️</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">July 2026 — The Day You Officially Became Mine 🌧️</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               July arrived, and I was already completely head over heels for her. Even though she kept playfully denying that first kiss on her cheek, I knew exactly what my heart was doing—and I was determined to show her that I wasn't her friend, never had been, and had fallen way past that line. <br /><br />
@@ -1423,8 +1746,8 @@
         <!-- ==================== AUGUST 2026 ==================== -->
         <section id="aug-2026" class="month-page" data-month-index="7">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">August 🦋</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">silly selfies and songs that remind me of you...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">August 🦋</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">silly selfies and songs that remind me of you...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1434,7 +1757,7 @@
                 <img src="./Images/AUG 1.jpg" alt="August Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🦋</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1445,7 +1768,7 @@
                 <img src="./Images/AUG 2.jpg" alt="August Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🎶</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1456,7 +1779,7 @@
                 <img src="./Images/AUG 3.jpg" alt="August Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🧸</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1467,16 +1790,18 @@
                 <img src="./Images/AUG 4.jpg" alt="August Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💕</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">August 2026 — Counting Pennies Just to See Your Smile 🦋</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-aug">
+            <span class="card-top-watermark" aria-hidden="true">🛺</span>
+            <span class="card-corner-watermark" aria-hidden="true">🦋</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">August 2026 — Counting Pennies Just to See Your Smile 🦋</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               August arrived, and now that you were officially mine, being apart from you felt almost impossible. No matter how much time we spent together, the moment we said goodbye, I was already missing you all over again. <br /><br />
@@ -1490,8 +1815,8 @@
         <!-- ==================== SEPTEMBER 2026 ==================== -->
         <section id="sep-2026" class="month-page" data-month-index="8">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">September 🌙</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">late night calls and my favorite smile...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">September 🌙</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">late night calls and my favorite smile...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1501,7 +1826,7 @@
                 <img src="./Images/SEP 1.jpg" alt="September Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌙</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1512,7 +1837,7 @@
                 <img src="./Images/SEP 2.jpg" alt="September Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">⭐</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1523,7 +1848,7 @@
                 <img src="./Images/SEP 5.jpg" alt="September Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🫶🏻</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1534,16 +1859,18 @@
                 <img src="./Images/SEP 4.jpg" alt="September Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🌸</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">September 2026 — Roses, Mountains &amp; Coming Home to You 🌙</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-sep">
+            <span class="card-top-watermark" aria-hidden="true">🏔️</span>
+            <span class="card-corner-watermark" aria-hidden="true">🌙</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">September 2026 — Roses, Mountains &amp; Coming Home to You 🌙</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               September arrived, and even though we met time and time again, it still never felt like enough. Whenever you were with me, hours slipped away like seconds, and the moment you walked out of sight, my heart was already aching to have you back in my arms. You had become my favorite habit, my safe place—the kind of beauty that never stops taking my breath away, whether you were laughing mid-sentence or simply looking at me with those warm, coffee-brown eyes. One day, I bought you a rose, watching the soft blush bloom across your cheeks, thinking to myself how not even the freshest petals could ever compete with the grace you carry so effortlessly. <br /><br />
@@ -1559,8 +1886,8 @@
         <!-- ==================== OCTOBER 2026 ==================== -->
         <section id="oct-2026" class="month-page" data-month-index="9">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">October 🪔</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">festive lights, pretty outfits, and you...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">October 🪔</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">festive lights, pretty outfits, and you...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1570,7 +1897,7 @@
                 <img src="./Images/OCT 1.jpg" alt="October Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🪔</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1581,7 +1908,7 @@
                 <img src="./Images/OCT 2.jpg" alt="October Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">✨</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1592,7 +1919,7 @@
                 <img src="./Images/OCT 3.jpg" alt="October Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🍁</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1603,28 +1930,30 @@
                 <img src="./Images/OCT 4.jpg" alt="October Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💖</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">October 2026 — Kajal Eyes &amp; Festival Lights 🪔</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-oct">
+            <span class="card-top-watermark" aria-hidden="true">🎡</span>
+            <span class="card-corner-watermark" aria-hidden="true">🪔</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">October 2026 — Kajal Eyes &amp; Festival Lights 🪔</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               October rolled in, bringing a whole new routine—and with it, a quiet ache I hadn't prepared myself for. You had just switched to your new job, and watching you navigate the rough patches of starting over broke my heart a little every single day. Sitting back on my end, feeling completely helpless while you dealt with the stress, I kept asking myself why someone as gentle and precious as you even had to go through the grind of a job at all—though deep down, I knew that’s simply how life works. <br /><br />
               Every evening, you would tell me everything that happened—what went wrong today, what awaited you tomorrow, and how strict the environment and week-off policies were. Listening to you vent became the anchor of my day, yet I won’t lie to you: as you began meeting new people in that new world of yours, a quiet, vulnerable fear crept into my chest. I was terrified—even if only in the back of my mind—that amidst all the new faces and busy hours, you might slowly start forgetting about me. Around you, all my tough exterior melts away; I’m just a baby when it comes to you, needing your presence, your reassurance, and the certainty that I’m still your favorite place to come home to.<br /><br />
               Despite how rigid your new schedule was, we refused to let it keep us apart—we planned, we counted down the days, and we made it happen. On October 17th, we went to our very first Dussehra mela together, and the moment I went to pick you up outside your new office, every single worry in my head went completely silent.<br /><br />
               If only you could have seen what was going on inside my mind the second you stepped out that door. You looked breathtaking—dressed effortlessly, with dark kajal lining your eyes so deeply it felt like the whole evening had been painted around your gaze.<br /><br />
-              <em>
+              <em class="block pl-4 border-l-2 border-amber-400 text-[#6b3b09] my-2">
                 In a world full of noise, rush, and fading lights,<br />
                 One trace of kajal in your eyes steals the entire night.<br />
                 Let the crowds spin around us, let the seasons roll through—<br />
                 Every version of tomorrow only makes sense with you.
-              </em><br /><br />
+              </em><br />
               Walking through the Dussehra mela with you felt like stepping into a dream. Surrounded by glowing festival lights, the rush of the rides, and the electric hum of the crowd, I realized this was my very first late evening spent right beside you—watching the night sky darken while your laughter lit up everything around us. Every ride felt louder, every light shone brighter, simply because your hand was in mine.<br /><br />
               As the remaining days of October slipped by, the rhythm of your new job kept us busy, yet that single evening carried me through every quiet hour apart. October didn't give us endless free time—instead, it taught me how fiercely I crave your presence, and how a single late evening with you is worth a thousand ordinary days.
             </div>
@@ -1634,8 +1963,8 @@
         <!-- ==================== NOVEMBER 2026 ==================== -->
         <section id="nov-2026" class="month-page" data-month-index="10">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">November 🧣</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">chilly evenings made warmer with you...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">November 🧣</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">chilly evenings made warmer with you...</p>
           </div>
 
           <div class="cards-grid mb-8 sm:mb-10">
@@ -1645,7 +1974,7 @@
                 <img src="./Images/NOV 1.jpg" alt="November Memory 1" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🧣</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 01</span>
+                  <span class="text-base font-semibold text-rose-400">photo 01</span>
                 </div>
               </div>
             </article>
@@ -1656,7 +1985,7 @@
                 <img src="./Images/NOV 2.jpg" alt="November Memory 2" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">☕</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 02</span>
+                  <span class="text-base font-semibold text-rose-400">photo 02</span>
                 </div>
               </div>
             </article>
@@ -1667,7 +1996,7 @@
                 <img src="./Images/NOV 3.jpg" alt="November Memory 3" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">🎀</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 03</span>
+                  <span class="text-base font-semibold text-rose-400">photo 03</span>
                 </div>
               </div>
             </article>
@@ -1678,16 +2007,18 @@
                 <img src="./Images/NOV 4.jpg" alt="November Memory 4" />
                 <div class="empty-slot-hint text-center p-4 text-rose-300">
                   <span class="text-2xl block mb-1">💕</span>
-                  <span class="font-handwriting text-xl text-rose-400">photo 04</span>
+                  <span class="text-base font-semibold text-rose-400">photo 04</span>
                 </div>
               </div>
             </article>
           </div>
 
-          <div class="love-note-card">
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <h3 class="font-script text-2xl sm:text-3xl lg:text-4xl text-[#c94a74]">November 2026 — Building a Future Worthy of You 🧣</h3>
-              <span class="text-rose-300 text-lg shrink-0">♡</span>
+          <div class="love-note-card theme-nov">
+            <span class="card-top-watermark" aria-hidden="true">☕</span>
+            <span class="card-corner-watermark" aria-hidden="true">🧣</span>
+            <div class="love-note-header flex items-start justify-between gap-2 mb-3">
+              <h3 class="love-note-title font-script text-xl sm:text-3xl">November 2026 — Building a Future Worthy of You 🧣</h3>
+              <span class="love-note-accent-icon text-lg shrink-0">♡</span>
             </div>
             <div class="lined-paper">
               November arrived, and on its very first day, I found the perfect excuse just to come see you for a little while. We wandered through the mall and hopped into an auto-rickshaw—our favorite little hideaway from the rush of the city—where we stole sweet, secretive kisses while the world blurred past outside. Later that month, we even went back to the very first place we ever visited together, walking through those familiar grounds just to relive where our story began, turning old memories into brand-new ones. <br /><br />
@@ -1701,8 +2032,8 @@
         <!-- ==================== DECEMBER 2026 ==================== -->
         <section id="dec-2026" class="month-page" data-month-index="11">
           <div class="text-center mb-6 sm:mb-8">
-            <h2 class="font-script text-4xl sm:text-5xl lg:text-6xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">December ♾️</h2>
-            <p class="font-handwriting text-xl sm:text-2xl text-[#f5bfd3] mt-0.5">one whole year of us, and forever to go...</p>
+            <h2 class="font-script text-3xl sm:text-5xl text-[#ffd6e5] drop-shadow-[0_3px_10px_rgba(0,0,0,0.4)]">December ♾️</h2>
+            <p class="font-handwriting text-base sm:text-xl text-[#f5bfd3] mt-1">one whole year of us, and forever to go...</p>
           </div>
 
           <!-- Interactive Wax-Sealed Love Letter Envelope (Only element on December page) -->
@@ -1715,8 +2046,8 @@
               aria-label="Open secret love letter"
             >
               <div class="envelope-letter-peek">
-                <span class="font-script text-xl sm:text-2xl text-[#c94a74]">For the love of my life ❤️</span>
-                <span class="font-handwriting text-base sm:text-lg text-[#a66c81] mt-1">a little secret note just for you...</span>
+                <span class="font-script text-lg sm:text-xl font-bold text-[#c94a74]">For the love of my life ❤️</span>
+                <span class="text-xs sm:text-sm text-[#8e566b] mt-1.5">a little secret note just for you...</span>
               </div>
               <div class="envelope-pocket-left"></div>
               <div class="envelope-pocket-right"></div>
@@ -1749,7 +2080,7 @@
         </button>
       </div>
 
-      <p class="font-handwriting text-2xl sm:text-3xl text-[#f7c8d9]">
+      <p class="font-handwriting text-lg sm:text-2xl text-[#f7c8d9]">
         made with all my ❤️, just for you ✨
       </p>
     </footer>
@@ -1774,15 +2105,15 @@
 
       <div class="text-center mb-5 clear-both">
         <span class="inline-block text-2xl mb-1">💌</span>
-        <h3 id="letterModalTitle" class="font-script text-3xl sm:text-4xl md:text-5xl text-[#c94a74]">
+        <h3 id="letterModalTitle" class="font-script text-2xl sm:text-4xl text-[#c94a74]">
           To My Favorite Person ❤️
         </h3>
-        <p class="font-handwriting text-xl text-[#a66c81] mt-1">December 2026 — One Whole Year of Us, Forever to Go ♾️</p>
+        <p class="font-handwriting text-sm sm:text-base text-[#965b71] mt-1">December 2026 — One Whole Year of Us, Forever to Go ♾️</p>
       </div>
 
-      <!-- EDIT YOUR PERSONAL LOVE LETTER TEXT RIGHT HERE -->
+      <!-- PERSONAL LOVE LETTER TEXT -->
       <div class="letter-body-lines">
-        <p class="mb-4">My love,</p>
+        <p class="mb-4 font-semibold">My love,</p>
         <p class="mb-4">
           December is finally here, and as this year comes to a close, I find myself looking back in complete disbelief at how far we have come. <br /><br />
           Think about it—just one year ago, at the very end of December, I stumbled into a random game lobby completely by accident, having zero clue that I was about to meet the love of my life. Neither of us knew what was coming for us. From hearing your voice for the first time, to begging you to meet me while you kept asking "Milna hi kyu hai?", to you literally Googling "infatuation" to convince yourself I wasn't serious—you really tried your hardest to reject me, didn't you? Jokes on you, though, because look at us now: you're stuck with me, and I finally have you right where I always dreamed you’d be. <br /><br />
@@ -1792,7 +2123,7 @@
         <p class="mb-4">
           Thank you for being my favorite accident, Priya. Here is to this year, to next year, and to the rest of our lives together.
         </p>
-        <p class="text-right font-script text-2xl sm:text-3xl text-[#c94a74] mt-6">
+        <p class="text-right font-script text-xl sm:text-2xl font-bold text-[#c94a74] mt-6">
           Forever yours ❤️<br />
           Rudruuu
         </p>
@@ -1807,7 +2138,7 @@
     <div class="forever-content">
       <div class="text-4xl sm:text-5xl mb-4 animate-bounce">❤️</div>
       <h2 class="forever-title">I Love You Forever ❤️</h2>
-      <p class="font-handwriting text-2xl sm:text-3xl text-pink-200/90 mt-4">
+      <p class="font-handwriting text-lg sm:text-2xl text-pink-200/90 mt-4">
         in every lifetime, in every universe, it's always you ✨
       </p>
       <button type="button" id="backToScrapbookBtn" class="forever-back-btn">
@@ -1825,6 +2156,8 @@
       const scrollRightBtn = document.getElementById('scrollTabsRight');
       const prevBtn = document.getElementById('prevMonthBtn');
       const nextBtn = document.getElementById('nextMonthBtn');
+      const lobbyOverlay = document.getElementById('lobbyOverlay');
+      const acceptLobbyBtn = document.getElementById('acceptLobbyBtn');
       let currentIndex = 0;
 
       // Mark any photo-frame containing an <img> (fallback for older browsers without :has())
@@ -1924,6 +2257,7 @@
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         if (
+          !lobbyOverlay.classList.contains('dismissed') ||
           monthTabs.contains(e.target) ||
           loveLetterModal.classList.contains('open') ||
           foreverScreen.classList.contains('active')
@@ -2014,6 +2348,17 @@
         }
       }
 
+      // Accept WePlay Lobby Invite -> starts music + reveals January 2026
+      acceptLobbyBtn.addEventListener('click', (e) => {
+        const rect = acceptLobbyBtn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+
+        playCurrentSong();
+        spawnHeartBurst(cx, cy);
+        lobbyOverlay.classList.add('dismissed');
+      });
+
       function spawnForeverHeart() {
         const icons = ['❤️', '💖', '😘', '💗', '💓', '🥰', '♥'];
         const el = document.createElement('span');
@@ -2093,6 +2438,7 @@
 
       // Support Left / Right arrow keys & Escape for modal
       document.addEventListener('keydown', (e) => {
+        if (!lobbyOverlay.classList.contains('dismissed')) return;
         if (e.key === 'Escape' && loveLetterModal.classList.contains('open')) {
           closeLoveLetterAndRevealForever();
           return;
